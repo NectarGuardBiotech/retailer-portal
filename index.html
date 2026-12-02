@@ -903,6 +903,14 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
   nav.bar button.on{flex:1 0 auto;padding:0 12px;gap:6px;font-size:13.5px}
   nav.bar button svg{width:20px;height:20px}
 }
+
+/* Plan stages: the step number sits in line with the stage name */
+.tstage{padding-left:16px!important}
+.tstage .thead{gap:12px}
+.tstage .tnum{position:static!important;flex:none;width:30px;height:30px;font-size:14px;background:rgba(201,226,122,.16)!important;color:var(--lime)!important;box-shadow:inset 0 0 0 1px rgba(201,226,122,.4)}
+.tstage .thead h3{flex:1;min-width:0}
+/* Two buttons side by side: label stays on one line, icon and text centred together */
+.grid2>.btn{white-space:nowrap;padding-left:12px;padding-right:12px;gap:8px;font-size:15px;min-width:0}
 </style>
 
 </head>
@@ -914,7 +922,7 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 /* ============ SETTINGS ============ */
 // Paste the Apps Script web app URL here after deploying (ends with /exec). Leave empty for demo mode.
 const API_URL = 'https://script.google.com/macros/s/AKfycbwuJDaLqS2FWpWrAbEnG2CuN3vbDFduuY3gZMHyrJBt5uYIHe7CcSEVmQLSe02ZtPFi/exec';
-const APP_VERSION = '2.4.5';
+const APP_VERSION = '2.4.6';
 const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
 // Optional: a real photo for the header (a partner shop or a NectarGuard field), e.g. 'img/hero.jpg'. Empty = plain deep green.
 const HERO_PHOTO = '';
@@ -2034,7 +2042,7 @@ const NP_LABEL='NectarGuard NutriPrime';
 const NG_BOOSTER_NAMES={GR:'GrowMax Rise',GG:'GrowMax Green',GY:'GrowMax Yield',FO:'FreshMax Origin',FG:'FreshMax Glow',FS:'FreshMax Set',SA:'StressGuard Alpha',SD:'StressGuard Drought',SM:'StressGuard Magic',BPLUS:'BloomCare Plus',BPRIME:'BloomCare Prime'};
 const prettyName = n => { const m=String(n||'').match(/^Plant Booster\s+([A-Z]+)$/); return m&&NG_BOOSTER_NAMES[m[1]] ? NG_BOOSTER_NAMES[m[1]] : n; };
 const planName = sku => /^NG-NP/.test(sku) ? NP_LABEL : prettyName(catItem(sku).name);
-function itemLabel(it){ if(it.code==='NP') return NP_LABEL; return it.code ? `Plant Booster ${it.code}` : it.product; }
+function itemLabel(it){ if(it.code==='NP') return NP_LABEL; return it.code ? prettyName(`Plant Booster ${it.code}`) : prettyName(it.product); }
 function appName(a){
   const s=String(a).toLowerCase();
   const k = /broad/.test(s)?'app_broadcast':/fol|spray/.test(s)?'app_foliar':/drench/.test(s)?'app_drench':/sett/.test(s)?'app_sett':/seedling/.test(s)?'app_seedling':/seed/.test(s)?'app_seed':'';
@@ -2477,8 +2485,7 @@ function vPlans(){
     <div class="sechead"><h2 style="margin:0">${esc(t('stagesHead'))}</h2><button type="button" class="linkbtn" data-act="planOpenAll">${esc(t(allOpen?'collapseAll':'expandAll'))}</button></div>
     <ol class="timeline">${stages.map((st,i)=>{ const open=!!pv.open[i];
       return `<li class="card tstage ${open?'open':''}">
-        <div class="tnum num">${i+1}</div>
-        <button type="button" class="thead" data-act="planToggle" data-arg="${i}" aria-expanded="${open}"><h3>${esc(periodText(st.period))}</h3>${svg('chev')}</button>
+        <button type="button" class="thead" data-act="planToggle" data-arg="${i}" aria-expanded="${open}"><span class="tnum num">${i+1}</span><h3>${esc(periodText(st.period))}</h3>${svg('chev')}</button>
         ${st.items.map(it=>{ const pk=ac?packsFor(it,ac):[], m=it.methods[0];
           return `<div class="pitem"><div class="pihead"><b>${esc(itemLabel(it))}</b>${pk.length?`<span class="need">${packText(pk)}</span>`:''}</div>
           <div class="methods">${open?it.methods.map(methodText).join(` <span class="or">${esc(t('or'))}</span> `):methodText(m)+(it.methods.length>1?` <span class="or">+${it.methods.length-1}</span>`:'')}</div>
