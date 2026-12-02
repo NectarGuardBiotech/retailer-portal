@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173A26">
+<meta name="robots" content="noindex">
+<title>शिवार कार्ड · NectarGuard</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Mukta;font-weight:400;src:url(fonts/Mukta-Regular.ttf)}@font-face{font-family:Mukta;font-weight:600;src:url(fonts/Mukta-SemiBold.ttf)}@font-face{font-family:Mukta;font-weight:700;src:url(fonts/Mukta-Bold.ttf)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+:root{--forest:#173A26;--deep:#0F2819;--gold:#E4C27A;--gold2:#C9A04E;--cream:#F3EAD3;--paper:#FBF8F1;--ink:#1E2A20;--muted:#5E6A60;--line:#E6DDCC}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Mukta,Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.num{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+header{background:radial-gradient(130% 120% at 80% 20%,#1F4A31 0%,#173A26 45%,#0F2819 100%);color:var(--cream);padding:calc(18px + env(safe-area-inset-top)) 20px 26px;position:relative;overflow:hidden}
+header .top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:8px}.brand img{height:26px}.brand b{font:700 26px Mukta;color:var(--gold);line-height:1}
+.langs{display:flex;gap:4px}.langs button{border:1px solid rgba(228,194,122,.5);background:transparent;color:var(--cream);font:600 13px Mukta;padding:3px 9px;border-radius:999px}.langs button.on{background:var(--gold);color:var(--forest);border-color:var(--gold)}
+.soil{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#A97E34,#E6C77E 30%,#F3DC9A 50%,#E6C77E 70%,#A97E34)}
+.hi{margin-top:18px;font:600 17px Mukta;color:var(--cream)}
+.cardno{margin-top:2px;font:600 13px Inter;letter-spacing:2px;color:var(--gold2)}
+.bal{margin-top:16px;display:flex;align-items:flex-end;gap:10px}.bal b{font:700 52px Inter;line-height:1;color:var(--gold)}.bal span{font:600 15px Mukta;color:var(--cream);padding-bottom:6px}
+.pend{margin-top:6px;font:400 14px Mukta;color:rgba(243,234,211,.8)}
+main{padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(30,42,32,.06),0 6px 18px rgba(30,42,32,.07);display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font:700 17px Mukta;color:var(--forest)}
+.note{display:flex;gap:8px;align-items:flex-start;background:#FBF7EF;border-radius:12px;padding:10px 12px;font-size:14px;color:#5E4A2A}
+.lvl{display:flex;align-items:center;gap:10px}.pill{font:700 13px Mukta;border-radius:999px;padding:3px 12px;background:#DDE8D9;color:#173A26}.pill.silver{background:#E6E8EB;color:#3C4650}.pill.gold{background:#F6E2B3;color:#6B4A0B}.pill.champion{background:#173A26;color:#F1D48C}
+.track{display:flex;gap:4px}.track i{flex:1;height:6px;border-radius:3px;background:#E6DDCC}.track i.on{background:#469E4A}
+.muted{color:var(--muted);font-size:14px}
+.shop{display:flex;align-items:center;gap:12px}.shop .ic{width:44px;height:44px;border-radius:12px;background:#F3E9D6;color:#7A5418;display:flex;align-items:center;justify-content:center;flex:none}
+.shop .t{flex:1;min-width:0}.shop .t b{display:block;font:700 16px Mukta}.shop .t span{font-size:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 16px;font:700 16px Mukta;border:0;text-decoration:none;cursor:pointer;width:100%}
+.btn.call{background:var(--forest);color:#fff}.btn.ask{background:#9A5F24;color:#fff}.btn.ghost{background:#fff;color:var(--forest);border:1.5px solid var(--forest)}
+.btn[disabled]{opacity:.6}
+ul.rules{margin:0;padding-left:20px;font-size:15px;line-height:1.6}ul.rules b{color:#9A5F24}
+.done{background:#EEF4EA;color:#1F5A33;border-radius:12px;padding:12px;font-size:15px;font-weight:600;text-align:center}
+.center{text-align:center;padding:40px 10px;color:var(--muted)}
+footer{text-align:center;font:400 13px Inter;color:var(--muted);padding:0 0 30px}
+svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div id="app"><div class="center">…</div></div>
+<script>
+'use strict';
+{
+/* Set this to the same Apps Script web app URL as index.html. Empty = demo. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwuJDaLqS2FWpWrAbEnG2CuN3vbDFduuY3gZMHyrJBt5uYIHe7CcSEVmQLSe02ZtPFi/exec';
+const q = new URLSearchParams(location.search), N = (q.get('n')||'').replace(/\D/g,''), K = (q.get('k')||'').toLowerCase();
+let lang = (()=>{ try{ return localStorage.getItem('shivar_c_lang')||'mr'; }catch(e){ return 'mr'; } })();
+let D = null, asked = '', busy = false;
+const T = {
+ mr:{title:'शिवार कार्ड', hello:'नमस्कार {n}', pts:'लॉयल्टी पॉईंट्स', usable:'वापरता येणारे', pending:'{p} पॉईंट्स तपासणी सुरू आहे, लवकरच जमा होतील', exp:'{p} पॉईंट्स {d} ला संपतील',
+  welcome:'NectarGuard टीमचा स्वागत कॉल झाल्यावर पॉईंट्स वापरता येतील.', canUse:'पुढच्या खरेदीत दुकानात हे कार्ड दाखवा आणि पॉईंट्स वापरा.', notYet:'{m} पॉईंट्स झाल्यावर वापरता येतील.',
+  level:'तुमचा स्तर', seasons:'{s} हंगाम सलग', next:'पुढच्या स्तरासाठी अजून {n} हंगाम', top:'सर्वोच्च स्तर: माती आरोग्य शेतकरी',
+  lv_green:'हिरवं', lv_silver:'सिल्व्हर', lv_gold:'गोल्ड', lv_champion:'चॅम्पियन',
+  shop:'तुमचं NectarGuard दुकान', call:'दुकानाला फोन करा', need:'काय हवं आहे?', soil:'माती परीक्षण हवं', visit:'शेतभेट हवी', askDone:'विनंती पाठवली. तुमचं दुकान आणि NectarGuard टीम लवकरच संपर्क करेल.', askOpen:'तुमची विनंती आधीच सुरू आहे. टीम संपर्क करेल.',
+  how:'पॉईंट्स कसे मिळतात', r1:'प्रत्येक NutriPrime बॅगवर <b>{np}</b>, 500 ml बूस्टरवर <b>{b5}</b>, 200 ml बूस्टरवर <b>{b2}</b> पॉईंट्स', r2:'पॉईंट्स पुढच्या NectarGuard खरेदीत <b>सूट</b> म्हणून वापरा', r3:'<b>{m}</b> पॉईंट्स झाल्यावर, एका बिलाच्या <b>{p}%</b> पर्यंत', r4:'पॉईंट्स {e} महिने वैध · रोख मिळत नाही', r5:'3 वर्षं सलग NectarGuard: <b>माती आरोग्य शेतकरी</b> प्रमाणपत्र',
+  newT:'हे कार्ड अजून सुरू झालेलं नाही', newB:'NectarGuard दुकानात खरेदी करताना हे कार्ड द्या. दुकानदार ते तुमच्या मोबाईल नंबरला जोडेल आणि त्याच खरेदीपासून पॉईंट्स मिळायला सुरुवात होईल.',
+  blocked:'हे कार्ड बंद आहे. तुमच्या NectarGuard दुकानाशी संपर्क करा.', replaced:'हे कार्ड बदललं आहे. तुमच्या नव्या शिवार कार्डवरचा QR स्कॅन करा. सर्व पॉईंट्स नव्या कार्डवर आहेत.', bad:'हे कार्ड ओळखता आलं नाही. कार्डवरचा QR पुन्हा स्कॅन करा.', net:'इंटरनेट नाही. पुन्हा प्रयत्न करा.', demo:'डेमो', founding:'Founding Member'},
+ hi:{title:'शिवार कार्ड', hello:'नमस्ते {n}', pts:'लॉयल्टी पॉइंट्स', usable:'इस्तेमाल योग्य', pending:'{p} पॉइंट्स की जाँच चल रही है, जल्द जमा होंगे', exp:'{p} पॉइंट्स {d} को खत्म होंगे',
+  welcome:'NectarGuard टीम का स्वागत कॉल होने पर पॉइंट्स इस्तेमाल होंगे।', canUse:'अगली खरीद पर दुकान में यह कार्ड दिखाएँ और पॉइंट्स इस्तेमाल करें।', notYet:'{m} पॉइंट्स होने पर इस्तेमाल होंगे।',
+  level:'आपका स्तर', seasons:'{s} सीज़न लगातार', next:'अगले स्तर के लिए {n} सीज़न और', top:'सर्वोच्च स्तर: मिट्टी स्वास्थ्य किसान',
+  lv_green:'हरा', lv_silver:'सिल्वर', lv_gold:'गोल्ड', lv_champion:'चैंपियन',
+  shop:'आपकी NectarGuard दुकान', call:'दुकान को फ़ोन करें', need:'क्या चाहिए?', soil:'मिट्टी जाँच चाहिए', visit:'खेत विज़िट चाहिए', askDone:'अनुरोध भेजा। आपकी दुकान और NectarGuard टीम जल्द संपर्क करेगी।', askOpen:'आपका अनुरोध पहले से चल रहा है। टीम संपर्क करेगी।',
+  how:'पॉइंट्स कैसे मिलते हैं', r1:'हर NutriPrime बैग पर <b>{np}</b>, 500 ml बूस्टर पर <b>{b5}</b>, 200 ml बूस्टर पर <b>{b2}</b> पॉइंट्स', r2:'पॉइंट्स अगली NectarGuard खरीद पर <b>छूट</b> के रूप में इस्तेमाल करें', r3:'<b>{m}</b> पॉइंट्स होने पर, एक बिल के <b>{p}%</b> तक', r4:'पॉइंट्स {e} महीने वैध · नकद नहीं', r5:'3 साल लगातार NectarGuard: <b>मिट्टी स्वास्थ्य किसान</b> प्रमाणपत्र',
+  newT:'यह कार्ड अभी शुरू नहीं हुआ', newB:'NectarGuard दुकान पर खरीदते समय यह कार्ड दें। दुकानदार इसे आपके मोबाइल नंबर से जोड़ेगा और उसी खरीद से पॉइंट्स मिलने लगेंगे।',
+  blocked:'यह कार्ड बंद है। अपनी NectarGuard दुकान से संपर्क करें।', replaced:'यह कार्ड बदल दिया गया है। अपने नए शिवार कार्ड का QR स्कैन करें। सारे पॉइंट्स नए कार्ड पर हैं।', bad:'यह कार्ड पहचाना नहीं गया। कार्ड का QR फिर से स्कैन करें।', net:'इंटरनेट नहीं है। फिर से कोशिश करें।', demo:'डेमो', founding:'Founding Member'},
+ en:{title:'Shivar Card', hello:'Hello {n}', pts:'Loyalty Points', usable:'Usable', pending:'{p} points are being checked and will be added soon', exp:'{p} points expire on {d}',
+  welcome:'Points become usable after the NectarGuard team\'s welcome call.', canUse:'Show this card at the shop on your next purchase to use your points.', notYet:'Points can be used from {m}.',
+  level:'Your level', seasons:'{s} seasons in a row', next:'{n} more seasons to the next level', top:'Top level: Soil Health Champion',
+  lv_green:'Green', lv_silver:'Silver', lv_gold:'Gold', lv_champion:'Champion',
+  shop:'Your NectarGuard shop', call:'Call the shop', need:'What do you need?', soil:'Soil test', visit:'Farm visit', askDone:'Request sent. Your shop and the NectarGuard team will contact you soon.', askOpen:'Your request is already open. The team will contact you.',
+  how:'How points work', r1:'<b>{np}</b> per NutriPrime bag, <b>{b5}</b> per 500 ml booster, <b>{b2}</b> per 200 ml booster', r2:'Use your points as a <b>discount</b> on your next NectarGuard purchase', r3:'From <b>{m}</b> points, up to <b>{p}%</b> of a bill', r4:'Points valid {e} months · never cash', r5:'3 years in a row with NectarGuard: <b>Soil Health Champion</b> certificate',
+  newT:'This card is not active yet', newB:'Give this card at a NectarGuard shop when you buy. The shop links it to your mobile number and you start earning points from that purchase.',
+  blocked:'This card is blocked. Please contact your NectarGuard shop.', replaced:'This card has been replaced. Scan the QR on your new Shivar card; all your points are on it.', bad:'This card could not be recognised. Scan the QR on the card again.', net:'No internet. Please try again.', demo:'Demo', founding:'Founding Member'}
+};
+const t = (k, v) => { let s = (T[lang]||T.mr)[k] || T.mr[k] || k; Object.entries(v||{}).forEach(([a,b])=>{ s = s.split('{'+a+'}').join(b); }); return s; };
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty = n => n.length===8 ? n.slice(0,4)+' '+n.slice(4) : n;
+const ICON = {phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.7l1.4 4-2 1.3a12 12 0 0 0 6.5 6.5l1.3-2 4 1.4v2.7a2 2 0 0 1-2.2 2A17.6 17.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>',
+  shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-5h4v5"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'};
+
+async function api(action){
+  if (!API_URL) return demo(action);
+  try{ const r = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action, data:{n:N, k:K, what:asked}})}); return await r.json(); }
+  catch(e){ return {ok:false, error:'NO_NET'}; }
+}
+function demo(action){
+  const R={np:5,b500:10,b200:5,minRedeem:100,maxPct:15,expiryMonths:18};
+  if (action==='cardAsk') return {ok:true};
+  if (N==='10000024') return {ok:true, cardNo:N, rules:R, status:'new'};
+  return {ok:true, cardNo:N||'10000016', rules:R, status:'active', name:'रामेश्वर', founding:true, welcome:'done',
+    points:{available:165, pending:40, expiringSoon:0, expiringOn:'', canRedeem:true}, level:{level:'silver', seasons:2, next:4, toNext:2},
+    shop:{name:'Demo Krushi Seva Kendra', place:'Jalna', phone:'9999999999'}};
+}
+function rules(R){
+  return `<section class="card"><h2>${esc(t('how'))}</h2><ul class="rules">
+    <li>${t('r1',{np:R.np,b5:R.b500,b2:R.b200})}</li><li>${t('r2')}</li><li>${t('r3',{m:R.minRedeem,p:R.maxPct})}</li><li>${t('r4',{e:R.expiryMonths})}</li><li>${t('r5')}</li></ul></section>`;
+}
+function render(){
+  document.title = t('title') + ' · NectarGuard';
+  const langs = `<div class="langs">${[['mr','मराठी'],['hi','हिंदी'],['en','EN']].map(([k,l])=>`<button type="button" class="${lang===k?'on':''}" data-lang="${k}">${l}</button>`).join('')}</div>`;
+  const head = inner => `<header><div class="top"><div class="brand"><img src="img/drop_gold.png" alt=""><b>शिवार</b></div>${langs}</div>${inner}<i class="soil"></i></header>`;
+  const app = document.getElementById('app');
+  if (!D) { app.innerHTML = head('') + '<div class="center">…</div>'; return; }
+  if (!D.ok) { app.innerHTML = head('') + `<main><section class="card"><div class="note">${ICON.info}<span>${esc(D.error==='NO_NET'?t('net'):t('bad'))}</span></div></section></main>`; return; }
+  const no = `<div class="cardno num">${esc(pretty(D.cardNo))}${!API_URL?' · '+esc(t('demo')):''}</div>`;
+  if (D.status==='new') { app.innerHTML = head(`<div class="hi">${esc(t('newT'))}</div>${no}`) + `<main><section class="card"><p style="margin:0;font-size:15px">${esc(t('newB'))}</p></section>${rules(D.rules)}</main>${foot()}`; return; }
+  if (D.status==='replaced') { app.innerHTML = head(no) + `<main><section class="card"><div class="note">${ICON.info}<span>${esc(t('replaced'))}</span></div></section></main>${foot()}`; return; }
+  if (D.status==='blocked') { app.innerHTML = head(no) + `<main><section class="card"><div class="note">${ICON.info}<span>${esc(t('blocked'))}</span></div></section></main>${foot()}`; return; }
+  const P = D.points, L = D.level, R = D.rules;
+  const steps = [2,4,6], filled = Math.min(6, L.seasons);
+  const status = D.welcome!=='done' ? t('welcome') : P.canRedeem ? t('canUse') : t('notYet',{m:R.minRedeem});
+  app.innerHTML = head(`<div class="hi">${esc(t('hello',{n:D.name||''}))}</div>${no}
+      <div class="bal"><b>${P.available}</b><span>${esc(t('pts'))}</span></div>
+      ${P.pending?`<div class="pend">${esc(t('pending',{p:P.pending}))}</div>`:''}`) + `<main>
+    <section class="card"><div class="note">${ICON.info}<span>${esc(status)}</span></div>
+      ${P.expiringSoon?`<div class="muted">${esc(t('exp',{p:P.expiringSoon,d:P.expiringOn}))}</div>`:''}</section>
+    <section class="card"><h2>${esc(t('level'))}</h2>
+      <div class="lvl"><span class="pill ${esc(L.level)}">${esc(t('lv_'+L.level))}</span><span class="muted">${esc(t('seasons',{s:L.seasons}))}</span></div>
+      <div class="track">${[1,2,3,4,5,6].map(i=>`<i class="${i<=filled?'on':''}"></i>`).join('')}</div>
+      <div class="muted">${esc(L.toNext?t('next',{n:L.toNext}):t('top'))}</div></section>
+    <section class="card"><h2>${esc(t('shop'))}</h2>
+      <div class="shop"><span class="ic">${ICON.shop}</span><span class="t"><b>${esc(D.shop.name)}</b><span>${esc(D.shop.place)}</span></span></div>
+      ${D.shop.phone?`<a class="btn call" href="tel:+91${esc(D.shop.phone)}">${ICON.phone}${esc(t('call'))}</a>`:''}</section>
+    <section class="card"><h2>${esc(t('need'))}</h2>
+      ${D.askResult?`<div class="done">${esc(D.askResult)}</div>`:`<button class="btn ask" type="button" data-ask="soil" ${busy?'disabled':''}>${esc(t('soil'))}</button>
+      <button class="btn ghost" type="button" data-ask="visit" ${busy?'disabled':''}>${esc(t('visit'))}</button>`}</section>
+    ${rules(R)}
+  </main>${foot()}`;
+}
+const foot = () => `<footer>nectarguard.in · info@nectarguard.in</footer>`;
+document.addEventListener('click', async e=>{
+  const l = e.target.closest('[data-lang]'); if (l){ lang=l.dataset.lang; try{ localStorage.setItem('shivar_c_lang',lang); }catch(x){} return render(); }
+  const a = e.target.closest('[data-ask]'); if (a && !busy){ asked=a.dataset.ask; busy=true; render(); const r=await api('cardAsk'); busy=false;
+    D.askResult = r.ok ? t('askDone') : r.error==='OPEN_REQUEST' ? t('askOpen') : r.error==='NO_NET' ? t('net') : t('bad'); render(); }
+});
+(async()=>{ render(); D = (N && (K || !API_URL)) ? await api('cardPublic') : {ok:false, error:'BAD_CARD'}; render(); })();
+}
+</script>
+</body>
+</html>
