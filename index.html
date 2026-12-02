@@ -911,6 +911,29 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 .tstage .thead h3{flex:1;min-width:0}
 /* Two buttons side by side: label stays on one line, icon and text centred together */
 .grid2>.btn{white-space:nowrap;padding-left:12px;padding-right:12px;gap:8px;font-size:15px;min-width:0}
+
+/* Clean Credit ladder */
+.ccard .sechead{align-items:baseline}.ccamt{font-size:22px;color:var(--lime)}
+.ccladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.ccstep{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border-radius:14px;padding:10px 4px 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}
+.ccstep:nth-child(1){min-height:58px}.ccstep:nth-child(2){min-height:70px}.ccstep:nth-child(3){min-height:82px}.ccstep:nth-child(4){min-height:94px}
+.ccstep b{font-size:18px;font-weight:700}.ccstep small{font-size:11.5px;color:var(--muted)}
+.ccstep.done{background:rgba(201,226,122,.12);border-color:rgba(201,226,122,.35)}
+.ccstep.on{background:var(--lime);border-color:var(--lime)}.ccstep.on b,.ccstep.on small{color:#173A26}
+.ccmsg{margin:2px 0 0;font-size:15px;font-weight:600;line-height:1.45}.ccnext{margin:0;font-size:13.5px;color:var(--gold);line-height:1.45}
+.cchow summary{font-size:13.5px;color:var(--muted);cursor:pointer}.cchow p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+
+.ccstep{position:relative}.ccstep i{position:absolute;top:6px;right:6px;width:14px;height:14px;color:var(--muted)}.ccstep i svg{width:14px;height:14px}
+.ccstep.lk{opacity:.62}.ccstep.paused{opacity:.75;border-style:dashed}
+.ccnextbox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.ccnextbox>b{font-size:14.5px;color:var(--gold)}
+.ccreq{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13.5px;color:var(--muted)}.ccreq b{color:var(--ink);font-size:14px}
+.ccreq.ok span{color:var(--lime)}.ccbar{grid-column:1/-1;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.ccbar s{display:block;height:100%;background:var(--lime);border-radius:5px}
+.ccheld{margin:0;font-size:13.5px;color:#F3B37A;line-height:1.45}
+.tbanner{gap:10px!important}.tbanner p{margin:0;font-size:15px;font-weight:600;line-height:1.45}.tbanner.up{border:1px solid rgba(201,226,122,.55)!important;background:linear-gradient(135deg,rgba(201,226,122,.18),rgba(22,48,32,.6))!important}
+.tbanner.down{border:1px solid rgba(243,179,122,.45)!important}.tbact{display:flex;gap:12px;align-items:center}
+.slablock{margin:6px 0 0;font-size:13px;color:var(--gold);line-height:1.45}
+.btable tr.slablk td{opacity:.7}.lkchip{font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap}
 </style>
 
 </head>
@@ -922,7 +945,7 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 /* ============ SETTINGS ============ */
 // Paste the Apps Script web app URL here after deploying (ends with /exec). Leave empty for demo mode.
 const API_URL = 'https://script.google.com/macros/s/AKfycbwuJDaLqS2FWpWrAbEnG2CuN3vbDFduuY3gZMHyrJBt5uYIHe7CcSEVmQLSe02ZtPFi/exec';
-const APP_VERSION = '2.4.6';
+const APP_VERSION = '2.6.0';
 const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
 // Optional: a real photo for the header (a partner shop or a NectarGuard field), e.g. 'img/hero.jpg'. Empty = plain deep green.
 const HERO_PHOTO = '';
@@ -1605,6 +1628,7 @@ function vHome(){
       <button type="button" class="totalrow" data-go="farmers"><span>${esc(t('totalFarmers'))}</span><b class="num">${h.total}</b><span class="sep"></span><span>${esc(t('customers'))}</span><b class="num">${h.customers}</b>${svg('chev')}</button>
     </div></section>
   <main style="padding-top:14px">
+    ${trustBanner()}
     ${homeAccountCard()}
     ${homeRewardCard()}
     ${homeShivarCard()}
@@ -3157,6 +3181,101 @@ Object.assign(T.en, {rwTitle:'My incentive', rwOpen:'See incentive', rwQPurchase
   rwRules:'How the incentive works', rwRuleQ:'Quarters: Feb–Apr, May–Jul, Aug–Oct, Nov–Jan (by season).', rwRuleV:'For deciding the slab, booster purchase counts double.', rwRuleR:'The incentive is on what you actually bought: fertiliser at the fertiliser %, boosters at the booster %.',
   rwRule3:'Your margin is separate. The incentive comes on top of it.', rwPayout:'Paid as: {m}', rwHomeSub:'{v} more to {s}', rwBillsQ:'Bills this quarter', paidL:'Paid', unpaidL:'Due', lateL:'Late', dueL:'Pay by', rwCleanNoBills:'No bills this quarter yet', rwClean:'Clean Credit', rwCleanOk:'All bills paid on time ✓'});
 const SLAB_NAMES={mr:['टप्पा 1','टप्पा 2','टप्पा 3','टप्पा 4'], hi:['स्तर 1','स्तर 2','स्तर 3','स्तर 4'], en:['Slab 1','Slab 2','Slab 3','Slab 4']};
+/* ============ TRUST LEVEL: Clean Credit 2% → 5% and slab unlocks ============ */
+Object.assign(T.mr, {ccTitle:'Clean Credit', ccLvl:'स्तर {n}', ccLocked:'बंद', ccIn:'चालू',
+  ccOn:'या तिमाहीचे सगळे हप्ते वेळेत भरले तर {p}% म्हणजे {v} मिळेल', ccSmall:'{p}% मिळवण्यासाठी या तिमाहीत किमान {m} चा माल घ्या',
+  ccLate:'या तिमाहीत एक हप्ता उशिरा: या तिमाहीचं Clean Credit नाही', ccEarned:'या तिमाहीत {p}% मिळालं', ccLatePast:'हप्ता उशिरा: Clean Credit नाही', ccSmallPast:'खरेदी {m} पेक्षा कमी: Clean Credit नाही',
+  ccUnlockT:'{p}% अनलॉक करण्यासाठी', ccNeedRun:'सलग वेळेत भरलेले हप्ते', ccNeedScore:'क्रेडिट स्कोअर', ccNeedTime:'{d} पासून', ccNeedTimeOk:'वेळ पूर्ण',
+  ccTop:'सर्वात वरचा स्तर: 5% अनलॉक. हप्ते वेळेत भरत राहा.', ccHeldScore:'स्कोअर {s} च्या खाली गेल्याने {p}% तात्पुरतं बंद. स्कोअर परत आला की परत चालू.',
+  ccHeldOverdue:'थकबाकी असल्याने वरचे स्तर बंद. थकबाकी भरली की लगेच परत चालू.',
+  ccRule:'प्रत्येक पुढचा स्तर तेव्हाच उघडतो जेव्हा: सलग वेळेत हप्ते पूर्ण, क्रेडिट स्कोअर पुरेसा, आणि आधीच्या स्तरावर किमान 3 महिने. एक हप्ता उशिरा झाला तर सलग मोजणी शून्य आणि एक स्तर खाली.',
+  ccRule2:'तिमाहीच्या खरेदीवर (GST सोडून), NectarGuard माल-क्रेडिट म्हणून पुढच्या तिमाहीच्या पहिल्या बिलात.',
+  tbUp:'🎉 {p}% Clean Credit अनलॉक झालं! या तिमाहीपासून तुम्ही पात्र आहात.', tbDown:'🔒 एक हप्ता उशिरा झाल्याने स्तर {n} वर आलात ({p}%). वेळेत भरत राहा, परत अनलॉक होईल.',
+  tbOk:'ठीक आहे', slabLockMsg:'{s} गाठला, पण त्याचा दर स्तर {n} वर उघडतो. सध्या {a} च्या दराने.', slabLockShort:'स्तर {n} वर उघडेल'});
+Object.assign(T.hi, {ccTitle:'Clean Credit', ccLvl:'स्तर {n}', ccLocked:'बंद', ccIn:'चालू',
+  ccOn:'इस तिमाही की सभी किस्तें समय पर भरीं तो {p}% यानी {v} मिलेगा', ccSmall:'{p}% पाने के लिए इस तिमाही कम से कम {m} का माल लें',
+  ccLate:'इस तिमाही एक किस्त देर से: इस तिमाही Clean Credit नहीं', ccEarned:'इस तिमाही {p}% मिला', ccLatePast:'किस्त देर से: Clean Credit नहीं', ccSmallPast:'खरीद {m} से कम: Clean Credit नहीं',
+  ccUnlockT:'{p}% अनलॉक करने के लिए', ccNeedRun:'लगातार समय पर भरी किस्तें', ccNeedScore:'क्रेडिट स्कोर', ccNeedTime:'{d} से', ccNeedTimeOk:'समय पूरा',
+  ccTop:'सबसे ऊपर का स्तर: 5% अनलॉक. किस्तें समय पर भरते रहें.', ccHeldScore:'स्कोर {s} से नीचे जाने से {p}% अस्थायी रूप से बंद. स्कोर लौटते ही फिर चालू.',
+  ccHeldOverdue:'बकाया होने से ऊपर के स्तर बंद. बकाया भरते ही फिर चालू.',
+  ccRule:'अगला स्तर तभी खुलता है जब: लगातार समय पर किस्तें पूरी, क्रेडिट स्कोर पर्याप्त, और पिछले स्तर पर कम से कम 3 महीने. एक किस्त देर हुई तो लगातार गिनती शून्य और एक स्तर नीचे.',
+  ccRule2:'तिमाही की खरीद पर (GST छोड़कर), NectarGuard माल-क्रेडिट के रूप में अगली तिमाही के पहले बिल में.',
+  tbUp:'🎉 {p}% Clean Credit अनलॉक हुआ! इस तिमाही से आप पात्र हैं.', tbDown:'🔒 एक किस्त देर से भरने के कारण स्तर {n} पर आ गए ({p}%). समय पर भरते रहें, फिर अनलॉक होगा.',
+  tbOk:'ठीक है', slabLockMsg:'{s} पहुँचे, पर उसका दर स्तर {n} पर खुलता है. अभी {a} के दर से.', slabLockShort:'स्तर {n} पर खुलेगा'});
+Object.assign(T.en, {ccTitle:'Clean Credit', ccLvl:'Level {n}', ccLocked:'Locked', ccIn:'In force',
+  ccOn:'Pay every instalment this quarter on time and you get {p}% = {v}', ccSmall:'Buy at least {m} this quarter to earn {p}%',
+  ccLate:'An instalment this quarter was late: no Clean Credit this quarter', ccEarned:'Earned {p}% this quarter', ccLatePast:'Instalment paid late: no Clean Credit', ccSmallPast:'Purchase under {m}: no Clean Credit',
+  ccUnlockT:'To unlock {p}%', ccNeedRun:'On-time payments in a row', ccNeedScore:'Credit score', ccNeedTime:'From {d}', ccNeedTimeOk:'Time done',
+  ccTop:'Top level: 5% unlocked. Keep paying on time.', ccHeldScore:'Score fell below {s}, so {p}% is paused. It comes back when the score does.',
+  ccHeldOverdue:'Higher levels are paused while a payment is overdue. Clear it and they come back at once.',
+  ccRule:'Each level unlocks only when all three are met: enough on-time payments in a row, a high enough credit score, and at least 3 months on the level below. One late payment resets the run to zero and drops one level.',
+  ccRule2:'On the quarter\'s purchase (ex GST), as NectarGuard product credit on the next quarter\'s first bill.',
+  tbUp:'🎉 {p}% Clean Credit unlocked! You\'re eligible from this quarter.', tbDown:'🔒 A payment was late, so you\'re back on level {n} ({p}%). Keep paying on time to unlock it again.',
+  tbOk:'OK', slabLockMsg:'{s} reached, but its rate unlocks at level {n}. Paid at the {a} rate for now.', slabLockShort:'Unlocks at level {n}'});
+/* ===== Shivar trust level (shared word for word: Rewards.gs on the server and index.html in the app) =====
+ * dues:  ledger dues [{due (ISO), paidOn (ISO or '')}] from creditLedger
+ * cfg:   {pcts:[2,3,4,5], streaks:[6,12,18], scores:[0,75,85,90], minDays:90}
+ * Level 1 (first %) from the first payment that falls due. Level n+1 unlocks only when ALL hold:
+ *   an unbroken run of on-time payments >= streaks[n-1], credit score >= scores[n], and at least minDays spent at level n.
+ * A payment not made by its date resets the run to 0 and drops one level at once (never below 1); the minDays clock restarts.
+ * The level in force ("eff") is also held down by the score (below a level's minimum -> that level is locked)
+ * and by anything overdue right now (-> level 1 until it is cleared).
+ * Score: 60, +4 per payment on time, -12 per payment made late, -20 while anything is overdue (same as creditLedger).
+ */
+function trustTimeline(dues, cfg, checkpoints, now) {
+  var DAY = 86400000, eod = function (t) { var d = new Date(t); d.setHours(23, 59, 59, 999); return d.getTime(); };
+  var ev = [], open = [];
+  dues.forEach(function (x) {
+    var due = eod(new Date(x.due).getTime()), paid = x.paidOn ? new Date(x.paidOn).getTime() : null;
+    open.push({ due: due, paid: paid });
+    if (paid != null && paid <= due) ev.push({ t: paid, k: 'ok' });
+    else {
+      if (due < now) ev.push({ t: due + 1, k: 'miss' });
+      if (paid != null) ev.push({ t: paid, k: 'latepay' });
+    }
+  });
+  ev.sort(function (a, b) { return a.t - b.t || (a.k === 'miss' ? -1 : 1); });
+  var max = cfg.pcts.length, level = 0, since = 0, streak = 0, on = 0, late = 0, lastT = 0, changes = [], out = [], i = 0;
+  function overdueAt(t) { return open.some(function (x) { return x.due < t && (x.paid == null || x.paid > t); }); }
+  function rawScore() { return Math.max(0, Math.min(100, 60 + on * 4 - late * 12)); }
+  function tryUp(t) {
+    while (level >= 1 && level < max) {
+      if (streak < cfg.streaks[level - 1] || rawScore() < cfg.scores[level]) break;
+      var at = Math.max(since + cfg.minDays * DAY, lastT); if (at > t) break;
+      level++; since = at; changes.push({ t: at, type: 'up', level: level });
+    }
+  }
+  function apply(e) {
+    if (!level) { level = 1; since = e.t; changes.push({ t: e.t, type: 'start', level: 1 }); }
+    tryUp(e.t);
+    if (e.k === 'ok') { on++; streak++; }
+    else if (e.k === 'latepay') { late++; }
+    else { streak = 0; if (level > 1) { level--; changes.push({ t: e.t, type: 'down', level: level, why: 'late' }); } since = e.t; }
+    lastT = e.t; tryUp(e.t);
+  }
+  checkpoints.forEach(function (c) {
+    while (i < ev.length && ev[i].t <= c) apply(ev[i++]);
+    tryUp(c);
+    var od = overdueAt(c), score = Math.max(0, rawScore() - (od ? 20 : 0)), cap = 1;
+    cfg.scores.forEach(function (x, k) { if (score >= x) cap = Math.max(cap, k + 1); });
+    var eff = !level ? 0 : od ? 1 : Math.min(level, cap);
+    var nx = level >= 1 && level < max ? { level: level + 1, pct: cfg.pcts[level], streakNeed: cfg.streaks[level - 1], streak: streak,
+      scoreNeed: cfg.scores[level], score: score, from: new Date(since + cfg.minDays * DAY).toISOString() } : null;
+    out.push({ t: new Date(c).toISOString(), level: level, eff: eff, streak: streak, score: score, overdue: od,
+      since: since ? new Date(since).toISOString() : '', next: nx, why: eff < level ? (od ? 'overdue' : 'score') : '' });
+  });
+  return { points: out, changes: changes.map(function (x) { return { at: new Date(x.t).toISOString(), type: x.type, level: x.level, why: x.why || '' }; }) };
+}
+/* Highest slab index a trust level may be paid at (slabNeed[i] = level needed for slab i). -1 = none. */
+function slabAllowed(slabNeed, eff) { var a = -1; (slabNeed || []).forEach(function (n, i) { if (Math.max(eff, 1) >= n) a = i; }); return a; }
+/* ===== end of shared trust level ===== */
+
+const DEMO_TRUST={pcts:[2,3,4,5], streaks:[6,12,18], scores:[0,75,85,90], minDays:90, minPurchase:30000, slabNeed:[1,1,2,3]};
+/* Trust level at a moment (ms), from the credit account's payment history */
+function trustAt(ms){ const A=S.account; if(!A||!A.dues) return null; const cfg=A.trustCfg||DEMO_TRUST; if(!cfg.pcts||!cfg.pcts.length) return null;
+  const now=Date.now(); return Object.assign({cfg}, trustTimeline(A.dues, cfg, [Math.min(ms, now)], now).points[0]); }
+function trustChanges(){ const A=S.account; if(!A||!A.dues) return []; const cfg=A.trustCfg||DEMO_TRUST; if(!cfg.pcts||!cfg.pcts.length) return [];
+  return trustTimeline(A.dues, cfg, [Date.now()], Date.now()).changes.filter(c=>c.type!=='start'); }
 /* As decided (Dec 2026). The live app reads R_Reward_Slabs and Settings. */
 const DEMO_RULES={slabs:[{name:'Slab 1',from:120000,fert:1,boost:3},{name:'Slab 2',from:225000,fert:1.5,boost:4},{name:'Slab 3',from:450000,fert:2,boost:5},{name:'Slab 4',from:900000,fert:3,boost:6}],
   qStart:2, weight:2, minMonths:2, minMonthBuy:10000, minSalesPct:70, needPaid:true, clearDays:15, cleanPct:0, payoutMode:'NectarGuard product credit on the next quarter\'s first bill'};
@@ -3179,15 +3298,22 @@ function rewardFor(q){
       perMonth[(dd.getFullYear()-q.from.getFullYear())*12+dd.getMonth()-q.from.getMonth()]+=v; }); inc+=vi;
     bills.push({id:o.invoice||o.orderId, amount:o.billAmount||Math.round(vi), paidOn:o.paidOn||''}); });
   (S.sales||[]).forEach(x=>{ if(x.status==='rejected'||!x.dateRaw) return; const d=new Date(x.dateRaw).getTime(); if(d>=from&&d<to) x.items.forEach(it=>{ sales+=(it.rate||0)*it.qty; }); });
-  const value=fert+R.weight*boost, slab=slabOf(R.slabs,value), next=nextSlab(R.slabs,value);
+  const value=fert+R.weight*boost, reached=slabOf(R.slabs,value), next=nextSlab(R.slabs,value);
+  const TP=trustAt(to-1), ri=reached?R.slabs.indexOf(reached):-1, ai=TP?Math.min(ri, slabAllowed(TP.cfg.slabNeed, TP.eff)):ri, slab=ai>=0?R.slabs[ai]:null;
   const fertInc=slab&&slab.fert!=null?Math.round(fert*slab.fert/100):0, boostInc=slab&&slab.boost!=null?Math.round(boost*slab.boost/100):0;
   const activeMonths=perMonth.filter(v=>v>=R.minMonthBuy).length, salesPct=inc?Math.round(sales/inc*100):0;
   const A=S.account, limit=to+R.clearDays*864e5, ids=new Set(bills.map(b=>b.id));
   const cleared=!R.needPaid||!A||!(A.dues||[]).some(x=>ids.has(x.bill)&&(!x.paidOn||new Date(x.paidOn).getTime()>limit));
   const okMonths=!R.minMonths||activeMonths>=R.minMonths, okSales=!R.minSalesPct||salesPct>=R.minSalesPct, ok=okMonths&&okSales&&cleared;
-  const lateM=(A&&A.lateMonths)||[], late=[0,1,2].some(i=>{ const d=new Date(q.from.getFullYear(), q.from.getMonth()+i, 1); return lateM.includes(mkStr(d.getFullYear()*100+d.getMonth())); }), clean=R.cleanPct&&inc&&!late?Math.round(inc*R.cleanPct/100):0;
+  const lateM=(A&&A.lateMonths)||[], late=[0,1,2].some(i=>{ const d=new Date(q.from.getFullYear(), q.from.getMonth()+i, 1); return lateM.includes(mkStr(d.getFullYear()*100+d.getMonth())); });
+  /* Clean Credit: % of the trust level in force (now for this quarter, at the quarter's end for past ones), if no instalment of the quarter was late */
+  const isCurQ=q.key===quarterOf(new Date(), R.qStart).key, buy=fert+boost;
+  const lateQ=!!A&&(A.dues||[]).some(x=>{ const d=new Date(x.due).getTime(); return d>=from&&d<to&&(x.state==='paidLate'||x.state==='overdue'); });
+  let cleanPct=0, cleanState='';
+  if(TP&&TP.eff){ cleanPct=TP.cfg.pcts[TP.eff-1]; cleanState=lateQ?(isCurQ?'late':'latePast'):buy<TP.cfg.minPurchase?(isCurQ?'small':'smallPast'):(isCurQ?'on':'earned'); }
+  const clean=(cleanState==='on'||cleanState==='earned')?Math.round(buy*cleanPct/100):0;
   let margin=0; [0,1,2].forEach(i=>{ const d=new Date(q.from.getFullYear(), q.from.getMonth()+i, 1); margin+=ledger(d.getFullYear()*100+d.getMonth()).profit; });
-  return {R, fert:Math.round(fert), boost:Math.round(boost), value:Math.round(value), slab, next, fertInc, boostInc, est:fertInc+boostInc, ok, okMonths, okSales, cleared, activeMonths, salesPct, bills, clean, total:(ok?fertInc+boostInc:0)+clean, margin};
+  return {R, fert:Math.round(fert), boost:Math.round(boost), value:Math.round(value), slab, next, fertInc, boostInc, est:fertInc+boostInc, ok, okMonths, okSales, cleared, activeMonths, salesPct, bills, clean, TP, reached, cleanPct, cleanState, isCurQ, total:(ok?fertInc+boostInc:0)+clean, margin};
 }
 async function loadRewards(){ const r=await api('rewards'); if(r.ok){ S.rules=r.rules; S.payouts=r.payouts; if(['rewards','home'].includes(S.screen)) render(); } }
 /* Slab markers are spaced evenly (not by amount) so labels never overlap; the fill moves proportionally between markers. */
@@ -3198,6 +3324,39 @@ function slabTrack(list, val){
     return pos(n-1)+Math.min(1,(val-list[n-1].from)/(list[n-1].from*0.5))*(100-pos(n-1)); })();
   return `<div class="strack"><div class="sbar"><i style="width:${Math.min(100,fill)}%"></i>${list.map((x,i)=>`<span class="smark ${val>=x.from?'on':''}" style="left:${pos(i)}%"></span>`).join('')}</div>
     <div class="slabels">${list.map((x,i)=>`<span style="left:${pos(i)}%" class="${val>=x.from?'on':''}"><b class="num">${esc(lakh(x.from))}</b></span>`).join('')}</div></div>`;
+}
+function cleanCard(X){
+  const P=X.TP; if(!P) return '';
+  const c=P.cfg, m=lakh(c.minPurchase), last=c.pcts.length, lock=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+  const msg = X.cleanState==='on'?t('ccOn').replace('{p}',X.cleanPct).replace('{v}',inr(Math.round((X.fert+X.boost)*X.cleanPct/100)))
+    : X.cleanState==='small'?t('ccSmall').replace('{p}',X.cleanPct).replace('{m}',m) : X.cleanState==='late'?t('ccLate')
+    : X.cleanState==='earned'?t('ccEarned').replace('{p}',X.cleanPct) : X.cleanState==='latePast'?t('ccLatePast') : X.cleanState==='smallPast'?t('ccSmallPast').replace('{m}',m) : '';
+  const steps=c.pcts.map((p,i)=>{ const n=i+1, open=n<=P.level, inForce=n===P.eff, paused=open&&n>P.eff;
+    return `<div class="ccstep ${open?'done':'lk'} ${inForce?'on':''} ${paused?'paused':''}"><b class="num">${p}%</b><small>${esc(t('ccLvl').replace('{n}',n))}</small>${!open||paused?`<i>${lock}</i>`:''}</div>`; }).join('');
+  let req='';
+  if(X.isCurQ){
+    if(P.why==='overdue') req=`<p class="ccheld">${esc(t('ccHeldOverdue'))}</p>`;
+    else if(P.why==='score') req=`<p class="ccheld">${esc(t('ccHeldScore').replace('{s}',c.scores[P.level-1]).replace('{p}',c.pcts[P.level-1]))}</p>`;
+    if(P.next){ const N=P.next, timeOk=new Date(N.from).getTime()<=Date.now(), runOk=N.streak>=N.streakNeed, scOk=N.score>=N.scoreNeed;
+      const row=(ok,l,v,pct)=>`<div class="ccreq ${ok?'ok':''}"><span>${ok?'✓':'○'} ${esc(l)}</span><b class="num">${v}</b>${pct!=null?`<i class="ccbar"><s style="width:${Math.min(100,pct)}%"></s></i>`:''}</div>`;
+      req+=`<div class="ccnextbox"><b>${esc(t('ccUnlockT').replace('{p}',N.pct))}</b>
+        ${row(runOk,t('ccNeedRun'),`${Math.min(N.streak,N.streakNeed)} / ${N.streakNeed}`, N.streak/N.streakNeed*100)}
+        ${row(scOk,t('ccNeedScore'),`${N.score} / ${N.scoreNeed}`, null)}
+        ${row(timeOk,timeOk?t('ccNeedTimeOk'):t('ccNeedTime').replace('{d}',locDate(fmtShort(new Date(N.from)))),'', null)}</div>`; }
+    else if(P.level>=last) req+=`<p class="ccnext">${esc(t('ccTop'))}</p>`;
+  }
+  return `<section class="card ccard"><div class="sechead"><h2>${esc(t('ccTitle'))}</h2><b class="num ccamt">${inr(X.clean)}</b></div>
+    <div class="ccladder">${steps}</div><p class="ccmsg">${esc(msg)}</p>${req}
+    <details class="cchow"><summary>${esc(t('rwRules'))}</summary><p>${esc(t('ccRule'))}</p><p>${esc(t('ccRule2'))}</p></details></section>`;
+}
+/* Unlock / lock news on the home screen (until dismissed, at most 21 days) */
+function trustBanner(){
+  const ch=trustChanges(); if(!ch.length) return ''; const c=ch[ch.length-1], age=(Date.now()-new Date(c.at).getTime())/864e5; if(age>21) return '';
+  let seen=''; try{ seen=localStorage.getItem('shivar_tb')||''; }catch(e){}
+  if(seen===c.at) return '';
+  const cfg=(S.account&&S.account.trustCfg)||DEMO_TRUST, p=cfg.pcts[c.level-1];
+  const txt=c.type==='up'?t('tbUp').replace('{p}',p):t('tbDown').replace('{n}',c.level).replace('{p}',p);
+  return `<section class="card tbanner ${c.type}"><p>${esc(txt)}</p><div class="tbact"><button type="button" class="btn ghost small" data-go="rewards">${esc(t('rwOpen'))}</button><button type="button" class="linkbtn" data-act="tbSeen" data-arg="${esc(c.at)}">${esc(t('tbOk'))}</button></div></section>`;
 }
 function vRewards(){
   if(!S.orders||!S.sales||!S.rules) return topBar(t('rwTitle'),'earnings') + `<main>${loader()}</main>` + nav('earnings');
@@ -3214,6 +3373,7 @@ function vRewards(){
       <div class="rwstatus"><b>${esc(X.slab?t('rwReached').replace('{s}',slabLabel(R,X.slab)):t('rwNoSlabYet'))}</b>${isNow&&nxt?`<span>${esc(nxt)}</span>`:''}${isNow?`<small>${esc(t('rwDaysLeft').replace('{n}',daysLeft))}</small>`:''}</div></section>
     <section class="card rwinc"><span>${esc(t('rwIncentive'))}</span><b class="num">${inr(po&&po.status!=='estimated'?po.total:X.est)}</b>
       <small class="num">${esc(t('rwFert'))} ${inr(X.fertInc)}${X.slab?` (${X.slab.fert}%)`:''} · ${esc(t('rwBoost'))} ${inr(X.boostInc)}${X.slab?` (${X.slab.boost}%)`:''}</small>
+      ${X.reached&&X.slab!==X.reached&&X.TP?`<p class="slablock">🔒 ${esc(t('slabLockMsg').replace('{s}',slabLabel(R,X.reached)).replace('{n}',X.TP.cfg.slabNeed[R.slabs.indexOf(X.reached)]).replace('{a}',X.slab?slabLabel(R,X.slab):'—'))}</p>`:''}
       <small>${po&&po.status!=='estimated'?`${esc(t('ps_'+po.status))}${po.creditNote?' · '+esc(t('cnL'))+' '+esc(po.creditNote):''}`:esc(X.ok||!X.est?t('rwEst'):t('rwOnHold'))}</small></section>
     ${R.minMonths||R.minSalesPct||R.needPaid?`<section class="card" style="gap:6px"><h2>${esc(t('rwConds'))}</h2>
       ${R.minMonths?`<div class="cond ${X.okMonths?'ok':''}">${X.okMonths?'✓':'○'} ${esc(t('rwCondMonths').replace('{n}',R.minMonths).replace('{m}',inrN(R.minMonthBuy)).replace('{a}',X.activeMonths))}</div>`:''}
@@ -3222,10 +3382,12 @@ function vRewards(){
     <section class="card" style="gap:0"><h2 style="margin-bottom:6px">${esc(t('rwTotalEarn'))}</h2>
       <div class="kv"><span>${esc(t('rwMargin'))}</span><span class="num">${inr(X.margin)}</span></div>
       <div class="kv"><span>${esc(t('rwIncShort'))}</span><span class="num">${inr(X.est)}</span></div>
-      <div class="kv osnow"><span><b>${esc(t('total'))}</b></span><b class="num">${inr(X.margin+X.est)}</b></div></section>
+      ${X.TP?`<div class="kv"><span>${esc(t('ccTitle'))}</span><span class="num">${inr(X.clean)}</span></div>`:''}
+      <div class="kv osnow"><span><b>${esc(t('total'))}</b></span><b class="num">${inr(X.margin+X.est+X.clean)}</b></div></section>
+    ${cleanCard(X)}
     <section class="card"><h2>${esc(t('rwSlabs'))}</h2>
       <table class="btable"><thead><tr><th>${esc(t('rwColSlab'))}</th><th class="r">${esc(t('rwColFert'))}</th><th class="r">${esc(t('rwColBoost'))}</th></tr></thead>
-        <tbody>${R.slabs.map(x=>`<tr class="${X.slab===x?'slabon':''}"><td><b>${esc(slabLabel(R,x))}</b><br><span class="muted num">${esc(lakh(x.from))}+</span></td><td class="r num">${x.fert!=null?x.fert+'%':'—'}</td><td class="r num">${x.boost!=null?x.boost+'%':'—'}</td></tr>`).join('')}</tbody></table></section>
+        <tbody>${R.slabs.map((x,i)=>{ const need=X.TP?X.TP.cfg.slabNeed[i]:1, lk=X.TP&&Math.max(X.TP.eff,1)<need; return `<tr class="${X.slab===x?'slabon':''} ${lk?'slablk':''}"><td><b>${esc(slabLabel(R,x))}</b>${lk?` <span class="lkchip">🔒 ${esc(t('slabLockShort').replace('{n}',need))}</span>`:''}<br><span class="muted num">${esc(lakh(x.from))}+</span></td><td class="r num">${x.fert!=null?x.fert+'%':'—'}</td><td class="r num">${x.boost!=null?x.boost+'%':'—'}</td></tr>`; }).join('')}</tbody></table></section>
     <section class="card"><h2>${esc(t('rwBillsQ'))}</h2>
       ${X.bills.length?X.bills.map(b=>`<div class="billrow"><span><b class="num">${esc(b.id)}</b><small class="num">${inr(b.amount)}</small></span><span class="bst ${b.paidOn?'ok':'due'}">${esc(b.paidOn?t('paidL'):t('unpaidL'))}${b.paidOn?`<small class="num">${esc(locDate(fmtShort(new Date(b.paidOn))))}</small>`:''}</span></div>`).join('')
         :`<p class="muted" style="margin:0">${esc(t('rwCleanNoBills'))}</p>`}</section>
@@ -3420,7 +3582,8 @@ function demoAccount(){
   const acc=creditLedger(bills, pays.filter(p=>p.status==='confirmed'), Object.assign({}, cfg, {since:prof.partnerSince, today:new Date().toISOString()}));
   const next=cfg.steps.find(s=>s>acc.limit)||0; acc.nextLimit=next; acc.nextEligible=!!next&&acc.status==='active'&&acc.score>=80&&acc.cleanStreak>=6;
   acc.cfg=cfg; acc.payments=pays.slice().sort((a,b)=>b.date.localeCompare(a.date)); acc.bills=bills.map(b=>({id:b.id,date:b.date,amount:Math.round(b.amount)})).reverse();
-  acc.deposit={paid:prof.depositPaid||0, paidOn:prof.depositPaidOn||''}; return acc;
+  acc.deposit={paid:prof.depositPaid||0, paidOn:prof.depositPaidOn||''};
+  acc.trustCfg=DEMO_TRUST; return acc;
 }
 async function loadAccount(){ const r=await api('account'); if(r.ok){ S.account=r.account; if(['account','home','order','rewards'].includes(S.screen)) render(); } }
 const dayDiff = iso => Math.round((new Date(new Date(iso).toDateString()) - new Date(new Date().toDateString()))/864e5);
@@ -4061,6 +4224,7 @@ document.addEventListener('click', e=>{
 function act(name, arg, d){
   const s=S.sale, v=S.visit;
   switch(name){
+    case 'tbSeen': try{ localStorage.setItem('shivar_tb', arg); }catch(e){} return render();
     case 'newSale': return startSale('');
     case 'saleFor': return startSale(arg);
     case 'newVisit': return startVisit('');
