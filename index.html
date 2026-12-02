@@ -976,6 +976,16 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 .achero .sechead{align-items:flex-start}
 .acsc{align-items:center!important;justify-content:center;text-align:center;min-width:96px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.10);gap:2px}
 .acsc small{font-size:12px!important}.acsc b{font-size:28px!important;line-height:1.1}
+
+/* Promotional pop-up */
+.promobg{align-items:center!important;padding:20px}
+.promo{position:relative;width:100%;max-width:400px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(32,64,44,.98),rgba(15,34,23,.99));border:1px solid rgba(228,194,122,.35);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pkup .25s cubic-bezier(.2,.8,.2,1)}
+.promoimg{display:block;width:100%;max-height:240px;object-fit:contain;background:rgba(255,255,255,.06);padding:18px 0}
+.promobody{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px}
+.promotag{align-self:flex-start;font-size:12px;font-weight:700;color:#173A26;background:var(--gold);border-radius:999px;padding:3px 10px}
+.promobody h2{margin:0;font-size:21px;line-height:1.3;color:var(--ink)}.promobody p{margin:0;font-size:15px;line-height:1.5;color:rgba(243,239,226,.85)}
+.promoact{display:flex;align-items:center;gap:14px;margin-top:4px}.promoact .btn{flex:1}
+.promox{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:1}
 </style>
 
 </head>
@@ -987,7 +997,7 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 /* ============ SETTINGS ============ */
 // Paste the Apps Script web app URL here after deploying (ends with /exec). Leave empty for demo mode.
 const API_URL = 'https://script.google.com/macros/s/AKfycbwuJDaLqS2FWpWrAbEnG2CuN3vbDFduuY3gZMHyrJBt5uYIHe7CcSEVmQLSe02ZtPFi/exec';
-const APP_VERSION = '2.7.5';
+const APP_VERSION = '2.8.0';
 const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
 // Optional: a real photo for the header (a partner shop or a NectarGuard field), e.g. 'img/hero.jpg'. Empty = plain deep green.
 const HERO_PHOTO = '';
@@ -2054,6 +2064,9 @@ async function demoApi2(action, data, profile, list){
       {type:'Catalogue', link:'', title:{mr:'उत्पादन कॅटलॉग',hi:'उत्पाद कैटलॉग',en:'Product catalogue'}},
       {type:'Testimonials', link:'', title:{mr:'शेतकऱ्यांचे अनुभव',hi:'किसानों के अनुभव',en:'Farmer stories'}}],
     updates:[
+      {id:'demo-offer-1', date:'03 Dec 2026', type:'Offer', photo:'img/prod/sg-alpha.webp', link:'app:library', popup:true,
+        title:{mr:'रब्बी ऑफर: StressGuard वर जास्तीचं incentive',hi:'रबी ऑफ़र: StressGuard पर अतिरिक्त incentive',en:'Rabi offer: extra incentive on StressGuard'},
+        text:{mr:'31 डिसेंबरपर्यंत StressGuard च्या प्रत्येक ऑर्डरवर 2% जास्तीचं incentive.',hi:'31 दिसंबर तक StressGuard के हर ऑर्डर पर 2% अतिरिक्त incentive.',en:'Extra 2% incentive on every StressGuard order until 31 December.'}},
       {date:'01 Dec 2026', type:'News', photo:'', link:'',
         title:{mr:'शिवार ॲप सुरू',hi:'शिवार ऐप शुरू',en:'Shivar app is live'},
         text:{mr:'आता शेतकरी जोडणं, विक्री नोंदवणं, शेतभेट बुक करणं आणि माल शिल्लक बघणं एकाच ॲपमध्ये.',hi:'अब किसान जोड़ना, बिक्री दर्ज करना, खेत विज़िट बुक करना और स्टॉक देखना एक ही ऐप में।',en:'Add farmers, record sales, book field visits and check stock, all in one app.'}},
@@ -2697,11 +2710,30 @@ function vVisitNew(){
 }
 
 /* ============ VIEWS: company updates and downloads ============ */
+/* A link is either a web address or an app screen ("app:library") */
+function updLink(u, cls, label){
+  if(!u.link) return '';
+  const m=u.link.match(/^app:([a-z]+)$/i);
+  return m?`<button type="button" class="${cls}" data-act="promoGo" data-arg="${esc(m[1])}">${esc(label)}</button>`
+    :`<a class="${cls}" href="${esc(u.link)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+}
 function updateCard(u){
   return `<article class="card upd">${u.photo?`<img class="uphoto" src="${esc(u.photo)}" alt="" loading="lazy">`:''}
     <div class="muted">${esc(t('upd_'+u.type)||u.type)}${u.date?' · '+esc(locDate(u.date)):''}</div>
     <h3>${esc(L3(u.title))}</h3>${L3(u.text)?`<p>${esc(L3(u.text))}</p>`:''}
-    ${u.link?`<a href="${esc(u.link)}" target="_blank" rel="noopener" style="font-weight:600">${esc(t('readMore'))}</a>`:''}</article>`;
+    ${updLink(u,'linkbtn',t('readMore'))}</article>`;
+}
+/* Promotional pop-up: the newest update marked "Show As Pop-up" that this phone has not closed yet, shown once on home */
+function promoSeen(id){ try{ return (localStorage.getItem('shivar_promo')||'').split(',').includes(id); }catch(e){ return false; } }
+function promoPopup(){
+  const c=S.content; if(!c||S.screen!=='home'||S.promoClosed) return '';
+  const u=(c.updates||[]).find(x=>x.popup&&x.id&&!promoSeen(x.id)); if(!u) return '';
+  return `<div class="sheetbg promobg" role="dialog" aria-modal="true" aria-labelledby="promoh"><div class="promo">
+    <button type="button" class="promox" data-act="promoClose" data-arg="${esc(u.id)}" aria-label="${esc(t('closeEdit'))}">×</button>
+    ${u.photo?`<img class="promoimg" src="${esc(u.photo)}" alt="">`:''}
+    <div class="promobody"><span class="promotag">${esc(t('upd_'+u.type)||u.type)}</span>
+      <h2 id="promoh">${esc(L3(u.title))}</h2>${L3(u.text)?`<p>${esc(L3(u.text))}</p>`:''}
+      <div class="promoact">${updLink(u,'btn terra',t('promoOpen'))}<button type="button" class="linkbtn" data-act="promoClose" data-arg="${esc(u.id)}">${esc(t('promoLater'))}</button></div></div></div></div>`;
 }
 function vUpdates(){
   const c=S.content;
@@ -3235,13 +3267,13 @@ Object.assign(T.en,{acLineT:'Your credit line', acLineOpens:'Opens on {d}', acDa
   acOnTrack:'Every bill is paid on time. Keep it up and your credit opens on the planned date.', acLockOverdue:'₹{o} overdue · pay it first', acLockMoved:'Paid late · new date {d}',
   acHowT:'How your credit starts', acHow1:'Until {d}, pay each order in full on the bill date.', acHow2:'After that, only {p}% on the bill date and the rest within {n} days, up to ₹{l}.',
   acHow3:'Keep paying on time and your credit score and credit limit both grow.'});
-Object.assign(T.mr,{msSlabChip:'+ {s} incentive', msDays:'{n} दिवस', msPaused:'थांबवलं', msHelp1:'हप्ते वेळेत भरा: पुढचा टप्पा उघडतो.', msHelp2:'एक हप्ता उशिरा: एक टप्पा खाली.', msHelp3:'Clean Credit पुढच्या बिलात माल-क्रेडिट म्हणून.', msTitle:'माझे टप्पे', msCredit:'क्रेडिट लाइन', msOpens:'{d} ला सुरू', msOpen:'सुरू', msLimit:'क्रेडिट मर्यादा',
+Object.assign(T.mr,{promoOpen:'पहा', promoLater:'नंतर', upd_Offer:'ऑफर', msSlabChip:'+ {s} incentive', msDays:'{n} दिवस', msPaused:'थांबवलं', msHelp1:'हप्ते वेळेत भरा: पुढचा टप्पा उघडतो.', msHelp2:'एक हप्ता उशिरा: एक टप्पा खाली.', msHelp3:'Clean Credit पुढच्या बिलात माल-क्रेडिट म्हणून.', msTitle:'माझे टप्पे', msCredit:'क्रेडिट लाइन', msOpens:'{d} ला सुरू', msOpen:'सुरू', msLimit:'क्रेडिट मर्यादा',
   msRun:'सलग वेळेत हप्ते {a}/{b}', msRunShort:'सलग {b} हप्ते वेळेत', msScore:'स्कोअर {s}+', msPausedOd:'थकबाकी भरली की परत चालू', msPausedSc:'स्कोअर {s}+ झाला की परत चालू',
   msLimitReq:'स्कोअर 80+ · सलग 6 महिने वेळेत ({c}/6)', msLimitReady:'पात्र: NectarGuard टीम मंजूर करेल'});
-Object.assign(T.hi,{msSlabChip:'+ {s} incentive', msDays:'{n} दिन', msPaused:'रुका', msHelp1:'किस्तें समय पर भरें: अगला पड़ाव खुलता है.', msHelp2:'एक किस्त देर से: एक पड़ाव नीचे.', msHelp3:'Clean Credit अगले बिल में माल-क्रेडिट के रूप में.', msTitle:'मेरे पड़ाव', msCredit:'क्रेडिट लाइन', msOpens:'{d} को शुरू', msOpen:'चालू', msLimit:'क्रेडिट सीमा',
+Object.assign(T.hi,{promoOpen:'देखें', promoLater:'बाद में', upd_Offer:'ऑफ़र', msSlabChip:'+ {s} incentive', msDays:'{n} दिन', msPaused:'रुका', msHelp1:'किस्तें समय पर भरें: अगला पड़ाव खुलता है.', msHelp2:'एक किस्त देर से: एक पड़ाव नीचे.', msHelp3:'Clean Credit अगले बिल में माल-क्रेडिट के रूप में.', msTitle:'मेरे पड़ाव', msCredit:'क्रेडिट लाइन', msOpens:'{d} को शुरू', msOpen:'चालू', msLimit:'क्रेडिट सीमा',
   msRun:'लगातार समय पर किस्तें {a}/{b}', msRunShort:'लगातार {b} किस्तें समय पर', msScore:'स्कोर {s}+', msPausedOd:'बकाया भरते ही फिर चालू', msPausedSc:'स्कोर {s}+ होते ही फिर चालू',
   msLimitReq:'स्कोर 80+ · लगातार 6 महीने समय पर ({c}/6)', msLimitReady:'पात्र: NectarGuard टीम मंज़ूर करेगी'});
-Object.assign(T.en,{msSlabChip:'+ {s} incentive', msDays:'{n} days', msPaused:'Paused', msHelp1:'Pay on time: the next milestone opens.', msHelp2:'One late payment: one step down.', msHelp3:'Clean Credit comes as product credit on your next bill.', msTitle:'My milestones', msCredit:'Credit line', msOpens:'Opens {d}', msOpen:'Open', msLimit:'Credit limit',
+Object.assign(T.en,{promoOpen:'View', promoLater:'Later', upd_Offer:'Offer', msSlabChip:'+ {s} incentive', msDays:'{n} days', msPaused:'Paused', msHelp1:'Pay on time: the next milestone opens.', msHelp2:'One late payment: one step down.', msHelp3:'Clean Credit comes as product credit on your next bill.', msTitle:'My milestones', msCredit:'Credit line', msOpens:'Opens {d}', msOpen:'Open', msLimit:'Credit limit',
   msRun:'On-time payments in a row {a}/{b}', msRunShort:'{b} on-time payments in a row', msScore:'score {s}+', msPausedOd:'Back once the overdue is paid', msPausedSc:'Back once the score is {s}+',
   msLimitReq:'Score 80+ · 6 clean months ({c}/6)', msLimitReady:'Eligible: the NectarGuard team will approve'});
 /* ============ TRUST LEVEL: Clean Credit 2% → 5% and slab unlocks ============ */
@@ -4227,7 +4259,7 @@ function render(){
     loading:()=>`<div class="center"><span class="spin dark"></span></div>`,
     offline:()=>`<div class="center"><b>${esc(t('noNet'))}</b><button class="btn" type="button" data-retry="1">↻</button></div>`};
   const a=document.activeElement, fid=a&&a.id, sel=a&&a.selectionStart;
-  document.getElementById('app').innerHTML=(views[S.screen]||vHome)();
+  document.getElementById('app').innerHTML=(views[S.screen]||vHome)()+promoPopup();
   enhancePickers(document.getElementById('app'));
   if(fid){ const el=document.getElementById(fid); if(el){ el.focus(); try{ if(sel!=null) el.setSelectionRange(sel,sel); }catch(e){} } }
 }
@@ -4339,6 +4371,9 @@ document.addEventListener('click', e=>{
 function act(name, arg, d){
   const s=S.sale, v=S.visit;
   switch(name){
+    case 'promoClose': try{ const k=(localStorage.getItem('shivar_promo')||'').split(',').filter(Boolean); k.push(arg); localStorage.setItem('shivar_promo', k.slice(-50).join(',')); }catch(e){} S.promoClosed=true; return render();
+    case 'promoGo': { const id=(S.content&&(S.content.updates||[]).find(x=>x.popup&&!promoSeen(x.id))||{}).id; if(id){ try{ const k=(localStorage.getItem('shivar_promo')||'').split(',').filter(Boolean); k.push(id); localStorage.setItem('shivar_promo', k.slice(-50).join(',')); }catch(e){} }
+      S.promoClosed=true; const map={library:'library',order:'order',rewards:'rewards',plans:'plans',cards:'cards',account:'account',farmers:'farmers'}; return go(map[arg]||'home'); }
     case 'tbSeen': try{ localStorage.setItem('shivar_tb', arg); }catch(e){} return render();
     case 'newSale': return startSale('');
     case 'saleFor': return startSale(arg);
