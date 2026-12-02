@@ -893,6 +893,16 @@ body.pkopen{overflow:hidden}
 .pkd.on{background:var(--lime);color:#14301F;font-weight:700}
 .pkd[disabled]{color:rgba(243,239,226,.22);cursor:default}
 .pkclr{align-self:center}
+
+/* Bottom bar: the active label always fits inside its pill, also on 360px phones */
+nav.bar button.on{min-width:0;overflow:hidden}
+nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:420px){
+  nav.bar .in{gap:5px;padding:6px}
+  nav.bar button{flex:0 1 46px;min-width:40px;height:48px;min-height:48px}
+  nav.bar button.on{flex:1 0 auto;padding:0 12px;gap:6px;font-size:13.5px}
+  nav.bar button svg{width:20px;height:20px}
+}
 </style>
 
 </head>
@@ -904,7 +914,7 @@ body.pkopen{overflow:hidden}
 /* ============ SETTINGS ============ */
 // Paste the Apps Script web app URL here after deploying (ends with /exec). Leave empty for demo mode.
 const API_URL = 'https://script.google.com/macros/s/AKfycbwuJDaLqS2FWpWrAbEnG2CuN3vbDFduuY3gZMHyrJBt5uYIHe7CcSEVmQLSe02ZtPFi/exec';
-const APP_VERSION = '2.4.4';
+const APP_VERSION = '2.4.5';
 const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
 // Optional: a real photo for the header (a partner shop or a NectarGuard field), e.g. 'img/hero.jpg'. Empty = plain deep green.
 const HERO_PHOTO = '';
