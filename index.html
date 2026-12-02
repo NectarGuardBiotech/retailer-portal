@@ -934,6 +934,48 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 .tbanner.down{border:1px solid rgba(243,179,122,.45)!important}.tbact{display:flex;gap:12px;align-items:center}
 .slablock{margin:6px 0 0;font-size:13px;color:var(--gold);line-height:1.45}
 .btable tr.slablk td{opacity:.7}.lkchip{font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap}
+
+/* Credit line before it opens */
+.aclock{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.acline small,.acscore small{display:block;font-size:12.5px;color:rgba(255,255,255,.75)}
+.acline b{display:block;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.01em}.acline span{font-size:13px;color:var(--gold)}
+.acscore{text-align:right;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.10)}.acscore b{display:block;font-size:26px;font-weight:700;line-height:1.1}
+.acscore span{font-size:11.5px;font-weight:600}.acscore.good span{color:var(--lime)}.acscore.ok span{color:var(--gold)}.acscore.low span{color:#F3B37A}
+.lockbar{height:8px}.lockbar i{background:var(--lime)!important}
+.acmsg.warn{color:#F3B37A}
+.achow{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:14px;background:rgba(0,0,0,.18);font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.88)}.achow b{font-size:14px;color:#fff}
+.achero.locked{background:linear-gradient(135deg,rgba(40,70,52,.95),rgba(20,40,28,.95))!important}
+
+/* Milestone path */
+.mslvl{font-size:12.5px;font-weight:700;color:#173A26;background:var(--lime);border-radius:999px;padding:4px 10px}
+.mspath{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
+.ms{position:relative;display:grid;grid-template-columns:34px 1fr;gap:12px;padding-bottom:16px}
+.ms:not(:last-child)::before{content:'';position:absolute;left:16px;top:34px;bottom:0;width:2px;background:rgba(255,255,255,.12)}
+.ms.done:not(:last-child)::before{background:rgba(201,226,122,.55)}
+.msdot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);color:var(--muted)}
+.msdot svg{width:15px;height:15px}
+.ms.done .msdot{background:var(--lime);border-color:var(--lime);color:#173A26}
+.ms.next .msdot{border-color:var(--gold);box-shadow:0 0 0 4px rgba(228,194,122,.18);background:rgba(228,194,122,.18)}
+.ms.paused .msdot{border-style:dashed;color:#F3B37A}
+.msbody{display:flex;flex-direction:column;gap:3px;padding-top:4px;min-width:0}
+.mshead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.mshead b{font-size:19px;font-weight:700;line-height:1.1}.mshead span{font-size:13.5px;color:var(--muted)}
+.ms.done .mshead b{color:var(--lime)}.ms.lock .mshead b{color:rgba(243,239,226,.6)}
+.mssub{font-size:12.5px;color:var(--gold)}.msreq{font-size:12.5px;color:var(--muted);line-height:1.4}.ms.next .msreq{color:var(--ink)}
+.msbar{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px;max-width:220px}.msbar s{display:block;height:100%;background:var(--gold);border-radius:5px}
+
+/* simpler milestones + centred score */
+.acscore{text-align:center!important;min-width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.acscore b{font-size:30px!important}
+.acfoot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:rgba(255,255,255,.8)}.acfoot b{color:#F3B37A;font-weight:600;text-align:right}
+.ms{padding-bottom:14px}.mshead{align-items:center}.mshead b{font-size:20px}
+.mshead em{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);background:rgba(228,194,122,.12);border-radius:999px;padding:2px 8px}
+.mshead em.pz{color:#F3B37A;background:rgba(243,179,122,.12)}
+.msprog{display:flex;align-items:center;gap:10px;margin-top:6px}.msprog .msbar{flex:1;margin:0;max-width:none}.msprog b{font-size:13px;color:var(--ink);min-width:44px;text-align:right}
+.ms.lock .mshead span{color:rgba(243,239,226,.45)}.ms.lock .mshead em{opacity:.6}
+
+.achero .sechead{align-items:flex-start}
+.acsc{align-items:center!important;justify-content:center;text-align:center;min-width:96px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.10);gap:2px}
+.acsc small{font-size:12px!important}.acsc b{font-size:28px!important;line-height:1.1}
 </style>
 
 </head>
@@ -945,7 +987,7 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 /* ============ SETTINGS ============ */
 // Paste the Apps Script web app URL here after deploying (ends with /exec). Leave empty for demo mode.
 const API_URL = 'https://script.google.com/macros/s/AKfycbwuJDaLqS2FWpWrAbEnG2CuN3vbDFduuY3gZMHyrJBt5uYIHe7CcSEVmQLSe02ZtPFi/exec';
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.7.2';
 const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
 // Optional: a real photo for the header (a partner shop or a NectarGuard field), e.g. 'img/hero.jpg'. Empty = plain deep green.
 const HERO_PHOTO = '';
@@ -3181,6 +3223,27 @@ Object.assign(T.en, {rwTitle:'My incentive', rwOpen:'See incentive', rwQPurchase
   rwRules:'How the incentive works', rwRuleQ:'Quarters: Feb–Apr, May–Jul, Aug–Oct, Nov–Jan (by season).', rwRuleV:'For deciding the slab, booster purchase counts double.', rwRuleR:'The incentive is on what you actually bought: fertiliser at the fertiliser %, boosters at the booster %.',
   rwRule3:'Your margin is separate. The incentive comes on top of it.', rwPayout:'Paid as: {m}', rwHomeSub:'{v} more to {s}', rwBillsQ:'Bills this quarter', paidL:'Paid', unpaidL:'Due', lateL:'Late', dueL:'Pay by', rwCleanNoBills:'No bills this quarter yet', rwClean:'Clean Credit', rwCleanOk:'All bills paid on time ✓'});
 const SLAB_NAMES={mr:['टप्पा 1','टप्पा 2','टप्पा 3','टप्पा 4'], hi:['स्तर 1','स्तर 2','स्तर 3','स्तर 4'], en:['Slab 1','Slab 2','Slab 3','Slab 4']};
+Object.assign(T.mr,{acLineT:'तुमची क्रेडिट लाइन', acLineOpens:'{d} पासून सुरू', acDaysToGo:'आणखी {n} दिवस', acOpensSoon:'लवकरच सुरू',
+  acOnTrack:'सगळी बिलं वेळेत भरली आहेत. असंच चालू ठेवा, ठरलेल्या दिवशी क्रेडिट सुरू होईल.', acLockOverdue:'₹{o} थकबाकी · आधी भरा', acLockMoved:'उशिरा भरल्याने नवी तारीख: {d}',
+  acHowT:'क्रेडिट कसं सुरू होतं', acHow1:'{d} पर्यंत प्रत्येक ऑर्डरचे पूर्ण पैसे बिलाच्या दिवशी भरा.', acHow2:'त्यानंतर बिलाच्या दिवशी फक्त {p}%, बाकी {n} दिवसांत. ₹{l} पर्यंत.',
+  acHow3:'वेळेत भरत राहिलात तर क्रेडिट स्कोअर वाढतो आणि क्रेडिट मर्यादाही वाढते.'});
+Object.assign(T.hi,{acLineT:'आपकी क्रेडिट लाइन', acLineOpens:'{d} से शुरू', acDaysToGo:'{n} दिन बाकी', acOpensSoon:'जल्द शुरू',
+  acOnTrack:'सभी बिल समय पर भरे हैं. ऐसे ही चलते रहें, तय दिन क्रेडिट शुरू होगा.', acLockOverdue:'₹{o} बकाया · पहले भरें', acLockMoved:'देर से भरने पर नई तारीख: {d}',
+  acHowT:'क्रेडिट कैसे शुरू होता है', acHow1:'{d} तक हर ऑर्डर का पूरा भुगतान बिल के दिन करें.', acHow2:'उसके बाद बिल के दिन सिर्फ़ {p}%, बाकी {n} दिन में. ₹{l} तक.',
+  acHow3:'समय पर भरते रहे तो क्रेडिट स्कोर बढ़ता है और क्रेडिट सीमा भी बढ़ती है.'});
+Object.assign(T.en,{acLineT:'Your credit line', acLineOpens:'Opens on {d}', acDaysToGo:'{n} days to go', acOpensSoon:'Opening soon',
+  acOnTrack:'Every bill is paid on time. Keep it up and your credit opens on the planned date.', acLockOverdue:'₹{o} overdue · pay it first', acLockMoved:'Paid late · new date {d}',
+  acHowT:'How your credit starts', acHow1:'Until {d}, pay each order in full on the bill date.', acHow2:'After that, only {p}% on the bill date and the rest within {n} days, up to ₹{l}.',
+  acHow3:'Keep paying on time and your credit score and credit limit both grow.'});
+Object.assign(T.mr,{msSlabChip:'+ {s} incentive', msDays:'{n} दिवस', msPaused:'थांबवलं', msHelp1:'हप्ते वेळेत भरा: पुढचा टप्पा उघडतो.', msHelp2:'एक हप्ता उशिरा: एक टप्पा खाली.', msHelp3:'Clean Credit पुढच्या बिलात माल-क्रेडिट म्हणून.', msTitle:'माझे टप्पे', msCredit:'क्रेडिट लाइन', msOpens:'{d} ला सुरू', msOpen:'सुरू', msLimit:'क्रेडिट मर्यादा',
+  msRun:'सलग वेळेत हप्ते {a}/{b}', msRunShort:'सलग {b} हप्ते वेळेत', msScore:'स्कोअर {s}+', msPausedOd:'थकबाकी भरली की परत चालू', msPausedSc:'स्कोअर {s}+ झाला की परत चालू',
+  msLimitReq:'स्कोअर 80+ · सलग 6 महिने वेळेत ({c}/6)', msLimitReady:'पात्र: NectarGuard टीम मंजूर करेल'});
+Object.assign(T.hi,{msSlabChip:'+ {s} incentive', msDays:'{n} दिन', msPaused:'रुका', msHelp1:'किस्तें समय पर भरें: अगला पड़ाव खुलता है.', msHelp2:'एक किस्त देर से: एक पड़ाव नीचे.', msHelp3:'Clean Credit अगले बिल में माल-क्रेडिट के रूप में.', msTitle:'मेरे पड़ाव', msCredit:'क्रेडिट लाइन', msOpens:'{d} को शुरू', msOpen:'चालू', msLimit:'क्रेडिट सीमा',
+  msRun:'लगातार समय पर किस्तें {a}/{b}', msRunShort:'लगातार {b} किस्तें समय पर', msScore:'स्कोर {s}+', msPausedOd:'बकाया भरते ही फिर चालू', msPausedSc:'स्कोर {s}+ होते ही फिर चालू',
+  msLimitReq:'स्कोर 80+ · लगातार 6 महीने समय पर ({c}/6)', msLimitReady:'पात्र: NectarGuard टीम मंज़ूर करेगी'});
+Object.assign(T.en,{msSlabChip:'+ {s} incentive', msDays:'{n} days', msPaused:'Paused', msHelp1:'Pay on time: the next milestone opens.', msHelp2:'One late payment: one step down.', msHelp3:'Clean Credit comes as product credit on your next bill.', msTitle:'My milestones', msCredit:'Credit line', msOpens:'Opens {d}', msOpen:'Open', msLimit:'Credit limit',
+  msRun:'On-time payments in a row {a}/{b}', msRunShort:'{b} on-time payments in a row', msScore:'score {s}+', msPausedOd:'Back once the overdue is paid', msPausedSc:'Back once the score is {s}+',
+  msLimitReq:'Score 80+ · 6 clean months ({c}/6)', msLimitReady:'Eligible: the NectarGuard team will approve'});
 /* ============ TRUST LEVEL: Clean Credit 2% → 5% and slab unlocks ============ */
 Object.assign(T.mr, {ccTitle:'Clean Credit', ccLvl:'स्तर {n}', ccLocked:'बंद', ccIn:'चालू',
   ccOn:'या तिमाहीचे सगळे हप्ते वेळेत भरले तर {p}% म्हणजे {v} मिळेल', ccSmall:'{p}% मिळवण्यासाठी या तिमाहीत किमान {m} चा माल घ्या',
@@ -3299,7 +3362,7 @@ function rewardFor(q){
     bills.push({id:o.invoice||o.orderId, amount:o.billAmount||Math.round(vi), paidOn:o.paidOn||''}); });
   (S.sales||[]).forEach(x=>{ if(x.status==='rejected'||!x.dateRaw) return; const d=new Date(x.dateRaw).getTime(); if(d>=from&&d<to) x.items.forEach(it=>{ sales+=(it.rate||0)*it.qty; }); });
   const value=fert+R.weight*boost, reached=slabOf(R.slabs,value), next=nextSlab(R.slabs,value);
-  const TP=trustAt(to-1), ri=reached?R.slabs.indexOf(reached):-1, ai=TP?Math.min(ri, slabAllowed(TP.cfg.slabNeed, TP.eff)):ri, slab=ai>=0?R.slabs[ai]:null;
+  const TP=trustAt(to-1), ri=reached?R.slabs.indexOf(reached):-1, ai=TP&&(TP.cfg.slabNeed||[]).length?Math.min(ri, slabAllowed(TP.cfg.slabNeed, TP.eff)):ri, slab=ai>=0?R.slabs[ai]:null;
   const fertInc=slab&&slab.fert!=null?Math.round(fert*slab.fert/100):0, boostInc=slab&&slab.boost!=null?Math.round(boost*slab.boost/100):0;
   const activeMonths=perMonth.filter(v=>v>=R.minMonthBuy).length, salesPct=inc?Math.round(sales/inc*100):0;
   const A=S.account, limit=to+R.clearDays*864e5, ids=new Set(bills.map(b=>b.id));
@@ -3387,7 +3450,7 @@ function vRewards(){
     ${cleanCard(X)}
     <section class="card"><h2>${esc(t('rwSlabs'))}</h2>
       <table class="btable"><thead><tr><th>${esc(t('rwColSlab'))}</th><th class="r">${esc(t('rwColFert'))}</th><th class="r">${esc(t('rwColBoost'))}</th></tr></thead>
-        <tbody>${R.slabs.map((x,i)=>{ const need=X.TP?X.TP.cfg.slabNeed[i]:1, lk=X.TP&&Math.max(X.TP.eff,1)<need; return `<tr class="${X.slab===x?'slabon':''} ${lk?'slablk':''}"><td><b>${esc(slabLabel(R,x))}</b>${lk?` <span class="lkchip">🔒 ${esc(t('slabLockShort').replace('{n}',need))}</span>`:''}<br><span class="muted num">${esc(lakh(x.from))}+</span></td><td class="r num">${x.fert!=null?x.fert+'%':'—'}</td><td class="r num">${x.boost!=null?x.boost+'%':'—'}</td></tr>`; }).join('')}</tbody></table></section>
+        <tbody>${R.slabs.map((x,i)=>{ const need=X.TP&&X.TP.cfg.slabNeed?(X.TP.cfg.slabNeed[i]||1):1, lk=X.TP&&Math.max(X.TP.eff,1)<need; return `<tr class="${X.slab===x?'slabon':''} ${lk?'slablk':''}"><td><b>${esc(slabLabel(R,x))}</b>${lk?` <span class="lkchip">🔒 ${esc(t('slabLockShort').replace('{n}',need))}</span>`:''}<br><span class="muted num">${esc(lakh(x.from))}+</span></td><td class="r num">${x.fert!=null?x.fert+'%':'—'}</td><td class="r num">${x.boost!=null?x.boost+'%':'—'}</td></tr>`; }).join('')}</tbody></table></section>
     <section class="card"><h2>${esc(t('rwBillsQ'))}</h2>
       ${X.bills.length?X.bills.map(b=>`<div class="billrow"><span><b class="num">${esc(b.id)}</b><small class="num">${inr(b.amount)}</small></span><span class="bst ${b.paidOn?'ok':'due'}">${esc(b.paidOn?t('paidL'):t('unpaidL'))}${b.paidOn?`<small class="num">${esc(locDate(fmtShort(new Date(b.paidOn))))}</small>`:''}</span></div>`).join('')
         :`<p class="muted" style="margin:0">${esc(t('rwCleanNoBills'))}</p>`}</section>
@@ -3588,17 +3651,66 @@ function demoAccount(){
 async function loadAccount(){ const r=await api('account'); if(r.ok){ S.account=r.account; if(['account','home','order','rewards'].includes(S.screen)) render(); } }
 const dayDiff = iso => Math.round((new Date(new Date(iso).toDateString()) - new Date(new Date().toDateString()))/864e5);
 function dueWhen(d){ const n=dayDiff(d.due); return d.state==='overdue'?t('acLate').replace('{n}',-n):n===0?t('acToday'):t('acDaysLeft').replace('{n}',n); }
+/* Credit not started yet: compact hero (the milestone path below carries the detail) */
+function creditOpenDate(A){
+  const c=A.cfg||{}, months=c.unlockMonths||3, planned=new Date(A.unlockAt).getTime();
+  /* same rule as creditLedger: credit opens only when the last `months` months had no late payment */
+  const lastLate=(A.lateMonths||[]).slice().sort().pop(); let until=planned;
+  if(lastLate){ const y=+lastLate.slice(0,4), m=+lastLate.slice(5,7)-1, d=new Date(y, m+months+1, 1).getTime(); if(d>until) until=d; }
+  const since=new Date(planned); since.setMonth(since.getMonth()-months);
+  return {until, planned, since:since.getTime(), moved:until>planned};
+}
+function creditLockedHero(A){
+  const D=creditOpenDate(A), pct=Math.max(0,Math.min(100,(Date.now()-D.since)/(D.until-D.since)*100)), days=Math.max(0,Math.ceil((D.until-Date.now())/864e5));
+  const band=A.score>=80?'good':A.score>=55?'ok':'low';
+  const warn=A.overdue?t('acLockOverdue').replace('{o}',inrN(A.overdue)):D.moved?t('acLockMoved').replace('{d}',locDate(fmtShort(new Date(D.until)))):'';
+  return `<div class="aclock">
+      <div class="acline"><small>${esc(t('acLineT'))}</small><b class="num">${inr(A.limit)}</b><span>${esc(t('acLineOpens').replace('{d}',locDate(fmtShort(new Date(D.until)))))}</span></div>
+      <div class="acscore ${band}"><small>${esc(t('acScore'))}</small><b class="num">${A.score}</b><span>${esc(t('sc_'+band))}</span></div></div>
+    <div class="acbar lockbar"><i style="width:${pct}%"></i></div>
+    <div class="acfoot"><span class="num">${days?esc(t('acDaysToGo').replace('{n}',days)):esc(t('acOpensSoon'))}</span>${warn?`<b>${esc(warn)}</b>`:''}</div>`;
+}
+/* One path of everything a partner unlocks — numbers first, one progress bar on the next step, no other text */
+function milestoneCard(){
+  const A=S.account; if(!A) return '';
+  const P=trustAt(Date.now()), R=S.rules||DEMO_RULES, c=A.cfg||{}, steps=(c.steps||[]).filter(x=>x>A.limit), locked=A.status==='locked';
+  const lockI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+  const prog=(have,need,label)=>`<div class="msprog"><i class="msbar"><s style="width:${Math.min(100,need?have/need*100:0)}%"></s></i><b class="num">${esc(label)}</b></div>`;
+  const M=[];
+  if(locked){ const D=creditOpenDate(A), days=Math.max(0,Math.ceil((D.until-Date.now())/864e5));
+    M.push({st:'next', big:inr(A.limit), cap:t('msCredit'), prog:prog(Date.now()-D.since, D.until-D.since, t('msDays').replace('{n}',days))}); }
+  else M.push({st:'done', big:inr(A.limit), cap:t('msCredit')});
+  if(P){ const cfg=P.cfg;
+    cfg.pcts.forEach((pct,i)=>{ const lvl=i+1, chips=lvl>1?R.slabs.filter((x,k)=>(cfg.slabNeed[k]||1)===lvl).map(x=>t('msSlabChip').replace('{s}',slabLabel(R,x))):[];
+      const m={big:pct+'%', cap:t('ccTitle'), chips, st:'lock'};
+      if(P.eff>=lvl) m.st='done';
+      else if(P.level>=lvl){ m.st='paused'; m.tag=t('msPaused'); }
+      else if(P.next&&P.next.level===lvl){ m.st='next'; m.prog=prog(P.next.streak,P.next.streakNeed,`${Math.min(P.next.streak,P.next.streakNeed)}/${P.next.streakNeed}`); }
+      M.push(m);
+      if(lvl>=2&&steps.length){ const s0=steps.shift(), first=!M.some(x=>x.limitStep), cs=Math.min(A.cleanStreak||0,6);
+        M.push({limitStep:true, big:inr(s0), cap:t('msLimit'), st:first?'next':'lock', prog:first?prog(cs,6,`${cs}/6`):''}); }
+    });
+  }
+  steps.forEach(s0=>M.push({limitStep:true, big:inr(s0), cap:t('msLimit'), st:'lock'}));
+  /* only one "next" step gets the gold ring: the first in the path */
+  let seen=false; M.forEach(m=>{ if(m.st==='next'){ if(seen){ m.st='lock'; m.prog=''; } seen=true; } });
+  return `<section class="card mscard"><div class="sechead"><h2>${esc(t('msTitle'))}</h2>${P?`<span class="mslvl">${esc(t('ccLvl').replace('{n}',P.eff||1))}</span>`:''}</div>
+    <ol class="mspath">${M.map(m=>`<li class="ms ${m.st}"><span class="msdot">${m.st==='done'?'✓':m.st==='next'?'':lockI}</span>
+      <div class="msbody"><div class="mshead"><b class="num">${esc(m.big)}</b><span>${esc(m.cap)}</span>${(m.chips||[]).map(x=>`<em>${esc(x)}</em>`).join('')}${m.tag?`<em class="pz">${esc(m.tag)}</em>`:''}</div>${m.prog||''}</div></li>`).join('')}</ol>
+    <details class="cchow"><summary>${esc(t('rwRules'))}</summary><p>${esc(t('msHelp1'))}</p><p>${esc(t('msHelp2'))}</p><p>${esc(t('msHelp3'))}</p></details></section>`;
+}
 function vAccount(){
   const A=S.account; if(!A) return topBar(t('acTitle'),'earnings') + `<main>${loader()}</main>` + nav('earnings');
   const c=A.cfg, open=A.dues.filter(d=>d.state==='open'||d.state==='overdue').sort((a,b)=>a.due.localeCompare(b.due)), done=A.dues.filter(d=>d.state==='paid'||d.state==='paidLate');
   const pct=A.activeLimit?Math.min(100,A.used/A.activeLimit*100):0, band=A.score>=80?'good':A.score>=55?'ok':'low', pf=S.payForm;
   return topBar(t('acTitle'),'earnings') + `<main>
-    <section class="card achero ${A.status}"><div class="sechead"><span class="acst">${esc(t('acSt_'+A.status))}</span><span class="acsc"><small>${esc(t('acScore'))}</small><b class="num">${A.score}</b></span></div>
-      ${A.status==='locked'?`<p class="acmsg">${esc(t('acLockedSub').replace('{d}',locDate(fmtShort(new Date(A.unlockAt)))).replace('{l}',inrN(A.limit)))}</p>`:`
+    <section class="card achero ${A.status}"><div class="sechead"><span class="acst">${A.status==='locked'?'🔒 ':''}${esc(t('acSt_'+A.status))}</span>${A.status==='locked'?'':`<span class="acsc"><small>${esc(t('acScore'))}</small><b class="num">${A.score}</b></span>`}</div>
+      ${A.status==='locked'?creditLockedHero(A):`
       <div class="aclim"><div><small>${esc(t('acAvail'))}</small><b class="num">${inr(A.available)}</b></div><div class="r"><small>${esc(t('acLimit'))}</small><span class="num">${inr(A.limit)}</span></div></div>
       <div class="acbar"><i style="width:${pct}%"></i></div><div class="acused num">${esc(t('acUsed'))} ${inr(A.used)}</div>
       ${A.status==='paused'?`<p class="acmsg">${esc(t('acPausedSub').replace('{o}',inrN(A.overdue)))}</p>`:''}`}
       ${A.advance?`<div class="acused">${esc(t('acAdvance').replace('{a}',inrN(A.advance)))}</div>`:''}</section>
+    ${milestoneCard()}
     ${A.overdue?`<section class="card acod"><span>${esc(t('acOverdue'))}</span><b class="num">${inr(A.overdue)}</b><button class="btn danger small" type="button" data-act="payOpen" data-arg="${A.overdue}">${esc(t('acPayNow'))}</button></section>`:''}
     <section class="card"><h2>${esc(t('acDues'))}</h2>
       ${open.length?open.map(d=>`<div class="billrow"><span><b class="num">${esc(d.bill)}</b><small>${esc(t('ty_'+d.type))} · ${esc(t('acDueOn').replace('{d}',locDate(fmtShort(new Date(d.due)))))}</small></span><span class="bst ${d.state==='overdue'?'late':'due'}"><b class="num">${inr(d.left)}</b>${esc(dueWhen(d))}</span></div>`).join('')
