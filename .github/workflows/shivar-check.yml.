@@ -1,0 +1,37 @@
+name: Shivar app check
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  schedule:
+    - cron: "1 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Wait for the new files to reach the site
+        if: github.event_name == 'workflow_run'
+        run: sleep 90
+      - run: npx playwright test
+      - name: Keep report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shivar-report
+          path: |
+            checks/playwright-report
+            checks/shots
+          retention-days: 14
