@@ -997,6 +997,26 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 .promobody h2{margin:0;font-size:21px;line-height:1.3;color:var(--ink)}.promobody p{margin:0;font-size:15px;line-height:1.5;color:rgba(243,239,226,.85)}
 .promoact{display:flex;align-items:center;gap:14px;margin-top:4px}.promoact .btn{flex:1}
 .promox{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:1}
+
+/* ===== v2.8.6 detail polish ===== */
+/* title bar: one height on every screen, title centred, back button and demo tag in fixed side slots */
+.top{display:grid!important;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:6px;min-height:60px;padding:8px 12px!important;padding-top:calc(8px + env(safe-area-inset-top))!important}
+.top h1{grid-column:2;grid-row:1;margin:0;text-align:center;font-size:18px!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .iconbtn{grid-column:1;grid-row:1;justify-self:start;width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;border-radius:50%}
+.top .iconbtn svg{width:20px;height:20px}
+.top .demo{grid-column:3;grid-row:1;justify-self:end;font-size:11.5px;padding:3px 9px;line-height:1.3}
+/* segmented tabs: labels never cut off; long words wrap onto two short lines */
+.seg button{white-space:normal!important;line-height:1.15!important;padding:4px 8px!important;font-size:14px!important;overflow:visible!important;text-overflow:clip!important}
+.seg.four button{font-size:13.5px;padding:4px 4px}
+/* section headings that sit outside cards: one size everywhere */
+main>h2,main>.sechead h2,.sec>h2{font-size:18px!important;font-weight:600!important;letter-spacing:0}
+/* nothing hides behind the bottom bar or the + button */
+main{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+/* godown chooser: two equal cards */
+.gchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gch{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:58px;padding:9px 14px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.gch b{font-size:15px;font-weight:600}.gch small{font-size:12.5px;color:var(--muted)}
+.gch.on{background:#F3EAD3;border-color:#F3EAD3;color:#173A26}.gch.on small{color:#4A5A4E}
 </style>
 
 </head>
@@ -1008,7 +1028,7 @@ nav.bar button.on span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 /* ============ SETTINGS ============ */
 // Paste the Apps Script web app URL here after deploying (ends with /exec). Leave empty for demo mode.
 const API_URL = 'https://script.google.com/macros/s/AKfycbwuJDaLqS2FWpWrAbEnG2CuN3vbDFduuY3gZMHyrJBt5uYIHe7CcSEVmQLSe02ZtPFi/exec';
-const APP_VERSION = '2.8.5';
+const APP_VERSION = '2.8.6';
 const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
 // Optional: a real photo for the header (a partner shop or a NectarGuard field), e.g. 'img/hero.jpg'. Empty = plain deep green.
 const HERO_PHOTO = '';
@@ -2531,7 +2551,7 @@ function vStock(){
   return topBar(t('stockTitle')) + `<main class="${oq?'padfab':''}">
     ${st?`<section class="card godown"><span class="muted">${esc(gsel===st.nearest?t('nearGodown'):t('godownsLbl'))}</span>
       <b class="disp" style="font-size:20px">${esc(gInfo.short||st.godown)}${gInfo.km!=null?` <span class="muted num" style="font-size:14px;font-weight:600">· ${esc(t('kmAway').replace('{n}',gInfo.km))}</span>`:''}</b>
-      ${(st.godowns||[]).length>1?`<div class="chips gchips">${st.godowns.map(g=>`<button type="button" class="chip ${g.name===gsel?'on':''}" data-act="stockGodown" data-arg="${esc(g.name)}">${esc(g.short)}${g.km!=null?` <span class="num">${g.km} km</span>`:''}${g.name===st.nearest?` · ${esc(t('nearestTag'))}`:''}</button>`).join('')}</div>`:''}
+      ${(st.godowns||[]).length>1?`<div class="gchips">${st.godowns.map(g=>`<button type="button" class="gch ${g.name===gsel?'on':''}" data-act="stockGodown" data-arg="${esc(g.name)}" aria-pressed="${g.name===gsel}"><b>${esc(g.short)}</b><small>${g.km!=null?`<span class="num">${g.km} km</span>`:''}${g.name===st.nearest?`${g.km!=null?' · ':''}${esc(t('nearestTag'))}`:''}</small></button>`).join('')}</div>`:''}
       ${!st.hasLocation?`<div class="locbox"><span>${esc(t('setLocHint'))}</span><button type="button" class="btn ghost small" data-act="setLoc" ${S.locBusy?'disabled':''}>${S.locBusy?`<span class="spin dark"></span>${esc(t('locating'))}`:`${svg('visit')}${esc(t('setLoc'))}`}</button></div>`:''}
       <span class="muted" style="font-size:13.5px">${esc(t('stockSub'))}</span>
       <div class="stchips">${['ok','low','out'].map(k=>`<button type="button" class="stchip s-${k} ${sf===k?'on':''}" data-act="stockStatus" data-arg="${k}"><b class="num">${counts[k]}</b>${esc(t('st_'+k))}</button>`).join('')}</div></section>`:''}
