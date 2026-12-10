@@ -1,0 +1,15 @@
+{
+  "name": "shivar-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatic checks for the Shivar retailer app (demo mode only)",
+  "scripts": {
+    "test": "playwright test",
+    "test:watch": "playwright test --headed --project=android --workers=1",
+    "test:local": "SHIVAR_URL=http://localhost:8790 playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
